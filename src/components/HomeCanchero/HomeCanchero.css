@@ -1,0 +1,78 @@
+.home-container {
+  height: 100vh; 
+  background-color: #fdf9f0; 
+  display: flex; 
+  flex-direction: column;
+  justify-content: flex-start; /* en vez de centrar exacto */
+  align-items: center;     
+  font-family: 'Arial', sans-serif;
+  margin: 0; 
+  padding-top: 1vh; /* sube todo un poco, ajustá el valor */
+  overflow: hidden; 
+}
+
+
+/* Contenedor gris detrás de los botones */
+.menu-wrapper {
+  background-color: #d9d9d9;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenedor de botones */
+.menu-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Botones */
+.menu-btn {
+  width: 100%;
+  padding: 1rem 6rem;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 3rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-btn.primary {
+  background-color: #87bf7b;
+  color: white;
+  font-weight: bold;
+}
+
+.menu-btn.primary:hover {
+  background-color: #6da963;
+}
+
+.menu-btn.secondary {
+  background-color: #6da963;
+  color: #333;
+  font-weight: bold;
+  border: 2px solid #87bf7b;
+}
+
+.menu-btn.secondary:hover {
+  background-color: #87bf7b;
+}
+
+/* Contenedor del logo */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0rem;
+}
+
+/* Imagen del logo */
+.logo-img {
+  width: 240px;  
+  height: auto;
+}
