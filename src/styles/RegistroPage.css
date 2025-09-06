@@ -1,20 +1,25 @@
 
 /* Container principal */
 .registro-container {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #ffffff, #eff6ff);
-    padding: 48px 16px;
-  }
-  
-  /* Card principal */
-  .registro-card {
-    max-width: 448px;
-    margin: 0 auto;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    padding: 24px;
-  }
+  min-height: 100vh;
+  background: linear-gradient(135deg, #87bf7b, #eff6ff);
+  padding: 48px 32px;
+
+  display: flex;              
+  justify-content: flex-end;  
+  align-items: center;        
+}
+
+/* Card principal */
+.registro-card {
+  max-width: 448px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 20px -4px rgba(0, 0, 0, 0.15);
+  padding: 24px;
+  margin: 0;
+  margin-right: 200px;
+}
   
   /* Header */
   .registro-header {
@@ -212,9 +217,9 @@
   }
   
   .principiante-btn.selected {
-    background-color: #22c55e;
+    background-color: #107535;
     color: white;
-    border-color: #22c55e;
+    border-color: #107535;
   }
   
   /* Mensajes */
@@ -250,11 +255,11 @@
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
-    background: linear-gradient(to right, #22c55e, #3b82f6);
+    background: linear-gradient(to right, #107535, #245e1d);
   }
   
   .submit-btn:hover:not(:disabled) {
-    background: linear-gradient(to right, #16a34a, #2563eb);
+    background: linear-gradient(to right, #107535, #245e1d);
   }
   
   .submit-btn:disabled {
