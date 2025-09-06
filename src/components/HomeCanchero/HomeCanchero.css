@@ -3,16 +3,14 @@
   background-color: #fdf9f0; 
   display: flex; 
   flex-direction: column;
-  justify-content: flex-start; /* en vez de centrar exacto */
+  justify-content: flex-start; 
   align-items: center;     
   font-family: 'Arial', sans-serif;
   margin: 0; 
-  padding-top: 1vh; /* sube todo un poco, ajustá el valor */
+  padding-top: 1vh; 
   overflow: hidden; 
 }
 
-
-/* Contenedor gris detrás de los botones */
 .menu-wrapper {
   background-color: #d9d9d9;
   padding: 2rem;
@@ -23,16 +21,14 @@
   align-items: center;
 }
 
-/* Contenedor de botones */
 .menu-container {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  max-width: 400px;
+  max-width: 600px;
 }
 
-/* Botones */
 .menu-btn {
   width: 100%;
   padding: 1rem 6rem;
@@ -64,14 +60,12 @@
   background-color: #87bf7b;
 }
 
-/* Contenedor del logo */
 .logo-container {
   display: flex;
   justify-content: center;
   margin-bottom: 0rem;
 }
 
-/* Imagen del logo */
 .logo-img {
   width: 240px;  
   height: auto;

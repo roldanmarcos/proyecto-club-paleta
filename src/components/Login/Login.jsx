@@ -1,138 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import './Login.css';
 import logo from '../../assets/clubpaleta.png';
 import { supabase } from '../../lib/supabaseClient';
 import { useNavigate } from 'react-router-dom';
 
+const ROUTES = {
+  usuario: "/home-usuario",
+  canchero: "/home-canchero",
+  login: "/login"
+};
 
 const Login = ({ onLogin, onNavigateToRegister, onForgotPassword }) => {
-
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberSession, setRememberSession] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [user, setUser] = useState(null);
-  const [userRole, setUserRole] = useState(null);
-  const [loadingRole, setLoadingRole] = useState(false);
   const navigate = useNavigate();
 
-
-  // Verificar sesión existente al cargar el componente
-  useEffect(() => {
-    checkSession();
-    
-    // Escuchar cambios en la autenticación
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        console.log('Auth state changed:', event, session?.user?.email);
-        
-        if (session?.user) {
-          await handleUserSession(session.user);
-        } else {
-          setUser(null);
-          setUserRole(null);
-        }
-      }
-    );
-
-    return () => subscription.unsubscribe();
-  }, []);
-
-
-useEffect(() => {
-  if (!loadingRole) {
-    if (userRole === 'jugador') {
-      navigate('/home-usuario');
-    } else if (userRole === 'canchero') {
-      navigate('/home-canchero');
-    } else if (userRole === 'unknown') {
-      setError('Tu cuenta no está vinculada como jugador ni canchero');
-    }
-  }
-}, [userRole, loadingRole, navigate]);
-
-
-  // Verificar sesión actual
-  const checkSession = async () => {
-    try {
-      const { data: { session }, error } = await supabase.auth.getSession();
-      
-      if (error) {
-        console.error('Error checking session:', error);
-        return;
-      }
-      
-      if (session?.user) {
-        await handleUserSession(session.user);
-      }
-    } catch (error) {
-      console.error('Error in checkSession:', error);
-    }
-  };
-
-  // Manejar datos del usuario logueado y determinar su rol
-  const handleUserSession = async (authUser) => {
-    setLoadingRole(true);
-    
-    try {
-      setUser(authUser);
-      
-      // Verificar si es jugador
-      const { data: jugadorData, error: jugadorError } = await supabase
-        .from('jugadores')
-        .select('*')
-        .eq('user_id', authUser.id)
-        .single();
-
-      if (jugadorError && jugadorError.code !== 'PGRST116') {
-        // PGRST116 es "not found", otros errores sí son problemáticos
-        console.error('Error fetching jugador:', jugadorError);
-      }
-
-      if (jugadorData) {
-        setUserRole('jugador');
-        console.log('Usuario identificado como jugador:', jugadorData);
-        return;
-      }
-
-      // Verificar si es canchero
-      const { data: cancheroData, error: cancheroError } = await supabase
-        .from('cancheros')
-        .select('*')
-        .eq('user_id', authUser.id)
-        .single();
-
-      if (cancheroError && cancheroError.code !== 'PGRST116') {
-        console.error('Error fetching canchero:', cancheroError);
-      }
-
-      if (cancheroData) {
-        setUserRole('canchero');
-        console.log('Usuario identificado como canchero:', cancheroData);
-        return;
-      }
-
-      // Si no se encuentra en ninguna tabla
-      console.warn('Usuario no encontrado en tablas de jugadores ni cancheros');
-      setUserRole('unknown');
-
-    } catch (error) {
-      console.error('Error in handleUserSession:', error);
-      setUserRole('unknown');
-    } finally {
-      setLoadingRole(false);
-    }
-  };
-
-  // Función de login integrada con Supabase
+  // Función de login
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
     try {
-     
       if (!email || !password) {
         setError('Por favor completá todos los campos');
         return;
@@ -145,16 +37,19 @@ useEffect(() => {
 
       console.log('Intentando login con:', email);
 
-      // Intentar login con Supabase Auth
-      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
-        password: password,
-      });
+      const { data: authData, error: authError } = await supabase.auth.signInWithPassword(
+        {
+          email: email.trim().toLowerCase(),
+          password: password,
+        },
+        {
+          persistSession: rememberSession
+        }
+      );
 
       if (authError) {
         console.error('Auth error:', authError);
-        
-
+        setPassword(''); // limpiar password por seguridad
         switch (authError.message) {
           case 'Invalid login credentials':
             setError('Usuario o contraseña inválidos');
@@ -171,34 +66,58 @@ useEffect(() => {
         return;
       }
 
-      console.log('Login exitoso:', authData.user.email);
+      console.log('Login exitoso para:', authData.user.email);
+      console.log('User ID:', authData.user.id);
 
-      // El handleUserSession se ejecutará automáticamente por el listener
-      // de onAuthStateChange, no necesitamos llamarlo aquí
-
-      // Limpiar campos solo si el login fue exitoso
-      setEmail('');
-      setPassword('');
-      setRememberSession(false);
-
-      // Llamar callback padre si existe
-      if (onLogin) {
-        onLogin({ 
-          user: authData.user, 
-          email: authData.user.email, 
-          rememberSession 
-        });
-      }
+      await checkUserRoleAndNavigate(authData.user.id);
 
     } catch (err) {
-      console.error('Unexpected error during login:', err);
+      console.error('Error inesperado:', err);
       setError('Error inesperado. Por favor intenta nuevamente.');
     } finally {
-      setLoading(false);
+      setLoading(false); 
     }
   };
 
-  // Función para recuperar contraseña
+  // verificacion de rol
+  const checkUserRoleAndNavigate = async (userId) => {
+    try {
+      console.log('Verificando rol para user_id:', userId);
+
+      const { data: jugadorData } = await supabase
+        .from('jugadores')
+        .select('id, nombre, email')
+        .eq('user_id', userId)
+        .maybeSingle();
+
+      if (jugadorData) {
+        console.log('Usuario es JUGADOR');
+        navigate(ROUTES.usuario);
+        return;
+      }
+
+      const { data: cancheroData } = await supabase
+        .from('cancheros')
+        .select('id, nombre, email')
+        .eq('user_id', userId)
+        .maybeSingle();
+
+      if (cancheroData) {
+        console.log('Usuario es CANCHERO');
+        navigate(ROUTES.canchero);
+        return;
+      }
+
+      console.warn('Usuario no encontrado en ninguna tabla');
+      setError('Tu cuenta no está vinculada como jugador ni canchero');
+
+    } catch (error) {
+      console.error('Error verificando rol:', error);
+      setError('Error al verificar tu rol de usuario');
+    }
+  };
+
+
   const handleForgotPassword = async () => {
     if (!email.trim()) {
       setError('Por favor ingresa tu email para recuperar la contraseña');
@@ -230,40 +149,11 @@ useEffect(() => {
       setLoading(false);
     }
 
-    // Llamar callback original si existe
     if (onForgotPassword) {
       onForgotPassword();
     }
   };
 
-  // Función para cerrar sesión
-  const handleLogout = async () => {
-    setLoading(true);
-    
-    try {
-      const { error } = await supabase.auth.signOut();
-      
-      if (error) {
-        console.error('Error signing out:', error);
-        setError('Error al cerrar sesión');
-      } else {
-        console.log('Sesión cerrada exitosamente');
-        // Limpiar estados locales
-        setUser(null);
-        setUserRole(null);
-        setEmail('');
-        setPassword('');
-        setError('');
-      }
-    } catch (error) {
-      console.error('Unexpected error during logout:', error);
-      setError('Error inesperado al cerrar sesión');
-    } finally {
-      setLoading(false);
-    }
-  };
-
- 
   return (
     <div className="login-container">
       <div className="login-background">

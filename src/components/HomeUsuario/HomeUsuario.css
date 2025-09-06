@@ -12,7 +12,7 @@
   height: 80px;
 }
 
-/* Icono de perfil */
+
 .profile-icon {
   width: 40px;
   height: 40px;
@@ -21,7 +21,7 @@
   justify-content: center;
 }
 
-/* Logo */
+
 .logo img {
   height: 130px;
   width: auto;
@@ -67,7 +67,7 @@
   padding: 2rem;
   min-height: 24rem;
   max-width: 500px;
-  width: 100%; /* 🔹 Asegurar que use el ancho disponible */
+  width: 100%; 
 }
 
 .match-item {
@@ -85,9 +85,9 @@
 .buttons-container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem; /* 🔹 Reducido de 2rem a 1.5rem */
+  gap: 1.5rem; 
   width: 100%;
-  align-items: center; /* 🔹 Centrar los botones */
+  align-items: center; 
 }
 
 @media (min-width: 1024px) {
@@ -119,34 +119,34 @@
 }
 
 .crear-partido {
-  background-color: #59944d;
-  color: rgb(0, 0, 0);
+  background-color: #87bf7b;
+  color: white
 }
 
 .crear-partido:hover {
-  background-color: #59944d;
+  background-color: #6da963;
 }
 
 .mis-partidos {
-  background-color: #59944d;
-  color: rgb(0, 0, 0);
+  background-color: #87bf7b;
+  color:white
 }
 
 .mis-partidos:hover {
-  background-color: #59944d;
+  background-color: #6da963
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
   .main-content {
     padding: 1rem;
-    min-height: auto; /* 🔹 En móviles no forzar altura mínima */
+    min-height: auto; 
   }
   
   .partidos-list {
     min-height: 20rem;
     padding: 5rem;
-    max-width: 100%; /* 🔹 Usar todo el ancho disponible en móviles */
+    max-width: 100%; 
   }
   
   .match-item {
@@ -158,6 +158,6 @@
   }
   
   .buttons-container {
-    gap: 1rem; /* 🔹 Menos espacio entre botones en móviles */
+    gap: 1rem; 
   }
 }

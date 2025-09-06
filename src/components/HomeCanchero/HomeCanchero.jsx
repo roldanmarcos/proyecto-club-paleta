@@ -11,13 +11,13 @@ const HomeCanchero = () => {
       <div className="menu-wrapper">
         <div className="menu-container">
           <button className="menu-btn primary">
-            VER PARTIDOS
-          </button>
-          <button className="menu-btn primary">
             MIS PARTIDOS
           </button>
           <button className="menu-btn primary">
-            CREAR PARTIDO
+            PARTIDOS POR DETERMINAR
+          </button>
+          <button className="menu-btn primary">
+            CATEGORIAS POR VALIDAR
           </button>
           <button className="menu-btn primary">
             MI PERFIL
