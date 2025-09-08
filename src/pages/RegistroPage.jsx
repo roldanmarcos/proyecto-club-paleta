@@ -9,6 +9,7 @@ import {
 } from "./constants";
 import { useRegisterCanchero } from "../hooks/useRegisterCanchero";
 import "../styles/RegistroPage.css";
+import { useNavigate } from "react-router-dom";
 
 const RegistroPage = () => {
 	const [tipoUsuario, setTipoUsuario] = useState("");
@@ -29,6 +30,7 @@ const RegistroPage = () => {
 	const [errores, setErrores] = useState({});
 	const [mensaje, setMensaje] = useState("");
 	const [tipoMensaje, setTipoMensaje] = useState(""); // 'success' o 'error'
+	const navigate = useNavigate();
 
 	// Hook para registro de canchero
 	const {
@@ -228,8 +230,7 @@ const RegistroPage = () => {
 					// Simular redirección después de 3 segundos
 					setTimeout(() => {
 						console.log("Redirigiendo al login...");
-						// Aquí podrías hacer la redirección real
-						// window.location.href = '/login';
+						navigate("/");
 					}, 3000);
 				} else {
 					setMensaje(
