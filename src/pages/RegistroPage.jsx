@@ -440,6 +440,7 @@ const RegistroPage = () => {
 												} ${!formData.cancha ? "disabled" : ""}`}
 											>
 												<option value="">Seleccionar categoría</option>
+												<option value="cat2">Tercera</option>
 												<option value="cat1">Segunda</option>
 												<option value="cat2">Primera B</option>
 												<option value="cat2">Primera A</option>

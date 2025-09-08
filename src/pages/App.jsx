@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "../components/Login/Login";
 import HomeUsuario from '../components/HomeUsuario/HomeUsuario';
 import HomeCanchero from '../components/HomeCanchero/HomeCanchero';
+import RegistroPage from "./RegistroPage";
 
 function App() {
   return (
@@ -10,6 +11,9 @@ function App() {
       <Routes>
         {/* Ruta inicial */}
         <Route path="/" element={<Login />} />
+
+        {/* Registro */}
+        <Route path="/registro" element={<RegistroPage />} />
 
         {/* Home de Jugador */}
         <Route path="/home-usuario" element={<HomeUsuario/>} />

@@ -18,6 +18,9 @@ const Login = ({ onLogin, onNavigateToRegister, onForgotPassword }) => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
+  const goToRegisterPage = async (e) => {
+    navigate("/registro")
+  }
   // Función de login
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -227,7 +230,7 @@ const Login = ({ onLogin, onNavigateToRegister, onForgotPassword }) => {
               
               <button
                 type="button"
-                onClick={onNavigateToRegister}
+                onClick={goToRegisterPage}
                 className="link-button register-button"
                 disabled={loading}
               >

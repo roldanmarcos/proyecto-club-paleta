@@ -6,6 +6,6 @@ import RegistroPage from "./pages/RegistroPage";
 
 createRoot(document.getElementById("root")).render(
 	<StrictMode>
-		<RegistroPage />
+		<App />
 	</StrictMode>
 );
