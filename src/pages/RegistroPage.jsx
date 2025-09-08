@@ -8,6 +8,7 @@ import {
 	UserIcon,
 } from "./constants";
 import { useRegisterCanchero } from "../hooks/useRegisterCanchero";
+import { useRegisterJugador } from "../hooks/useRegisterJugador";
 import "../styles/RegistroPage.css";
 import { useNavigate } from "react-router-dom";
 
@@ -39,6 +40,14 @@ const RegistroPage = () => {
 		error: errorCanchero,
 		success: successCanchero,
 	} = useRegisterCanchero();
+
+	// Hook para registro de jugador
+	const {
+		register: registerJugador,
+		loading: loadingJugador,
+		error: errorJugador,
+		success: successJugador,
+	} = useRegisterJugador();
 
 	// Datos simulados
 	const canchasDisponibles = [
@@ -185,16 +194,47 @@ const RegistroPage = () => {
 
 		try {
 			if (tipoUsuario === "jugador") {
-				// Simular registro de jugador (mantener lógica original)
-				setMensaje(
-					"Tu registro fue exitoso. Iniciá sesión para comenzar a buscar partidos"
-				);
-				setTipoMensaje("success");
+				// Usar el hook para registrar jugador
+				const result = await registerJugador({
+					nombre: formData.nombre,
+					apellido: formData.apellido,
+					email: formData.email,
+					contrasena: formData.contraseña,
+					categoria: formData.categoria,
+					cancha_validacion: formData.cancha || null, // Para principiantes puede ser null
+				});
 
-				// Simular redirección después de 2 segundos
-				setTimeout(() => {
-					console.log("Redirigiendo al login...");
-				}, 2000);
+				if (result.success) {
+					setMensaje(
+						"Tu registro fue exitoso. Revisa tu email para confirmar tu cuenta"
+					);
+					setTipoMensaje("success");
+
+					// Limpiar formulario después del registro exitoso
+					setFormData({
+						nombre: "",
+						apellido: "",
+						email: "",
+						contraseña: "",
+						esPrincipiante: null,
+						cancha: "",
+						categoria: "",
+						nombreCancha: "",
+						zona: "",
+						direccion: "",
+					});
+
+					// Simular redirección después de 3 segundos
+					setTimeout(() => {
+						console.log("Redirigiendo al login...");
+						navigate("/");
+					}, 3000);
+				} else {
+					setMensaje(
+						result.error || "Ocurrió un error al registrar el jugador"
+					);
+					setTipoMensaje("error");
+				}
 			} else if (tipoUsuario === "canchero") {
 				// Usar el hook para registrar canchero
 				const result = await registerCanchero({
@@ -245,7 +285,7 @@ const RegistroPage = () => {
 		}
 	};
 
-	// Mostrar errores del hook si existen
+	// Mostrar errores del hook de canchero si existen
 	React.useEffect(() => {
 		if (errorCanchero) {
 			setMensaje(errorCanchero);
@@ -253,7 +293,7 @@ const RegistroPage = () => {
 		}
 	}, [errorCanchero]);
 
-	// Mostrar éxito del hook si existe
+	// Mostrar éxito del hook de canchero si existe
 	React.useEffect(() => {
 		if (successCanchero) {
 			setMensaje(
@@ -262,6 +302,24 @@ const RegistroPage = () => {
 			setTipoMensaje("success");
 		}
 	}, [successCanchero]);
+
+	// Mostrar errores del hook de jugador si existen
+	React.useEffect(() => {
+		if (errorJugador) {
+			setMensaje(errorJugador);
+			setTipoMensaje("error");
+		}
+	}, [errorJugador]);
+
+	// Mostrar éxito del hook de jugador si existe
+	React.useEffect(() => {
+		if (successJugador) {
+			setMensaje(
+				"Tu registro fue exitoso. Revisa tu email para confirmar tu cuenta"
+			);
+			setTipoMensaje("success");
+		}
+	}, [successJugador]);
 
 	return (
 		<div className="registro-container">
@@ -537,10 +595,12 @@ const RegistroPage = () => {
 						<button
 							type="button"
 							onClick={handleSubmit}
-							disabled={loadingCanchero}
+							disabled={loadingCanchero || loadingJugador}
 							className="submit-btn"
 						>
-							{loadingCanchero ? "Registrando..." : "Registrarme"}
+							{loadingCanchero || loadingJugador
+								? "Registrando..."
+								: "Registrarme"}
 						</button>
 					</div>
 				)}
