@@ -439,8 +439,9 @@ const RegistroPage = () => {
 												} ${!formData.cancha ? "disabled" : ""}`}
 											>
 												<option value="">Seleccionar categoría</option>
-												<option value="cat1">Categoría 1</option>
-												<option value="cat2">Categoría 2</option>
+												<option value="cat1">Segunda</option>
+												<option value="cat2">Primera B</option>
+												<option value="cat2">Primera A</option>
 											</select>
 											{errores.categoria && (
 												<p className="campo-error">{errores.categoria}</p>
