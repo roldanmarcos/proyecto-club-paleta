@@ -1,0 +1,237 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.create-game-container {
+  max-width: 400px;
+  margin: 40px auto;
+  background: #fffdf2;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.create-game-header {
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.create-game-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.create-game-header p {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.create-game-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.form-label .icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.form-input, .form-select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background-color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.form-input:hover, .form-select:hover {
+  border-color: #9ca3af;
+}
+
+
+.form-input.error, .form-select.error {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.form-input.error:focus, .form-select.error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+  margin-left: 2px;
+}
+
+.submit-message {
+  padding: 14px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.4;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.submit-message.success {
+  background-color: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.submit-message.error {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.submit-message .icon {
+  margin-right: 10px;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 14px 20px;
+  background-color: #87bf7b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin-top: 10px;
+}
+
+.submit-button:hover {
+  background-color: #67935e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(64, 116, 89, 0.4);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(64, 116, 89, 0.4);
+}
+
+.submit-button.loading {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.submit-button.loading:hover {
+  background-color: #9ca3af;
+  transform: none;
+  box-shadow: none;
+}
+
+.submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Nota de campos obligatorios */
+.required-fields {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #6b7280;
+  text-align: left;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .create-game-container {
+    margin: 20px;
+    padding: 20px;
+    max-width: none;
+  }
+  
+  .create-game-header h2 {
+    font-size: 20px;
+  }
+  
+  .form-input,
+  .form-select {
+    padding: 10px;
+  }
+  
+  .submit-button {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Mejoras adicionales para accesibilidad */
+.form-input:focus-visible,
+.form-select:focus-visible,
+.submit-button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Estados adicionales para mejor UX */
+.form-select option {
+  padding: 8px;
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+/* Hover effects sutiles */
+.create-game-container:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.3s ease;
+}
