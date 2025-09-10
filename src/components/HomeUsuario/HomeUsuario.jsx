@@ -46,7 +46,6 @@ const HomeUsuario = () => {
         </div>
       </div>
 
-      {/* Modal */}
       {showModal && (
         <div className="modal-overlay">
           <div className="modal-content">
@@ -56,7 +55,7 @@ const HomeUsuario = () => {
             >
               ✖
             </button>
-            <CreateGame />
+            <CreateGame onClose={() => setShowModal(false)} />
           </div>
         </div>
       )}

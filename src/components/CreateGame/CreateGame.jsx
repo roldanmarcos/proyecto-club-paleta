@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './CreateGame.css';
+import { getCanchas } from '../../hooks/getCanchas';
+import { createGame } from'../../hooks/createGame';
 
-const CreateGame = () => {
+const CreateGame = ({ onClose }) => {
+  const [canchas, setCanchas] = useState([]);
   const [formData, setFormData] = useState({
     fecha: '',
     hora: '',
@@ -9,26 +12,18 @@ const CreateGame = () => {
     categoria: ''
   });
 
+  useEffect(() => {
+    async function fetchCanchas() {
+      const data = await getCanchas();
+      setCanchas(data);
+    }
+    fetchCanchas();
+  }, []);
+
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
   const [submitSuccess, setSubmitSuccess] = useState(false);
-
-  const canchas = [
-    { id: 1, nombre: 'Cancha Central' },
-    { id: 2, nombre: 'Cancha Norte' },
-    { id: 3, nombre: 'Cancha Sur' },
-    { id: 4, nombre: 'Cancha Este' },
-    { id: 5, nombre: 'Cancha Oeste' }
-  ];
-
-  const categorias = [
-    { id: 1, nombre: 'Principiante' },
-    { id: 2, nombre: 'Intermedio' },
-    { id: 3, nombre: 'Avanzado' },
-    { id: 4, nombre: 'Profesional' }
-  ];
-
 
   const generarHoras = () => {
     const horas = [];
@@ -92,16 +87,6 @@ const CreateGame = () => {
       setErrors(newErrors);
       return false;
     }
-
-    const categoriaValida = categorias.some(c => c.id.toString() === formData.categoria);
-    if (!categoriaValida) {
-      setSubmitMessage('La categoría seleccionada no está disponible.');
-      setSubmitSuccess(false);
-      newErrors.categoria = 'Categoría inválida';
-      setErrors(newErrors);
-      return false;
-    }
-
     setErrors({});
     return true;
   };
@@ -116,23 +101,20 @@ const CreateGame = () => {
     setIsSubmitting(true);
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      const partidoCreado = {
-        id: Date.now(),
+    // Buscamos la cancha seleccionada
+      const canchaSeleccionada = canchas.find(c => c.id.toString() === formData.cancha);
+
+      const partidoCreado = await createGame({
         fecha: formData.fecha,
         hora: formData.hora,
-        cancha: canchas.find(c => c.id.toString() === formData.cancha)?.nombre,
-        categoria: categorias.find(c => c.id.toString() === formData.categoria)?.nombre,
-        estado: 'Abierto',
-        fechaCreacion: new Date().toISOString()
-      };
+        cancha_id: formData.cancha,
+        nombre_cancha: canchaSeleccionada.nombre,
+        categoria: formData.categoria
+    });
 
-      console.log('Partido creado:', partidoCreado);
-
-      setSubmitMessage('El partido fue creado exitosamente y ya está disponible para que otros jugadores se unan.');
+      setSubmitMessage("El partido fue creado exitosamente y ya está disponible para que otros jugadores se unan.");
       setSubmitSuccess(true);
-      
+
       setFormData({
         fecha: '',
         hora: '',
@@ -140,15 +122,12 @@ const CreateGame = () => {
         categoria: ''
       });
 
-      setTimeout(() => {
-        setSubmitMessage('Redirigiendo al home del jugador...');
-      }, 3000);
+      // Cerrar modal
+      onClose();
 
     } catch (error) {
-      setSubmitMessage('Ocurrió un error al crear el partido. Intente nuevamente.');
+      setSubmitMessage("Ocurrió un error al crear el partido. Intente nuevamente.");
       setSubmitSuccess(false);
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -168,7 +147,6 @@ const CreateGame = () => {
         {/* Campo Fecha */}
         <div className="form-field">
           <label className="form-label">
-            <span className="icon">📅</span>
             Fecha *
           </label>
           <input
@@ -186,7 +164,6 @@ const CreateGame = () => {
         {/* Campo Hora */}
         <div className="form-field">
           <label className="form-label">
-            <span className="icon">🕐</span>
             Hora *
           </label>
           <select
@@ -207,7 +184,6 @@ const CreateGame = () => {
         {/* Campo Cancha */}
         <div className="form-field">
           <label className="form-label">
-            <span className="icon">📍</span>
             Cancha *
           </label>
           <select
@@ -217,7 +193,9 @@ const CreateGame = () => {
           >
             <option value="">Seleccionar cancha</option>
             {canchas.map(cancha => (
-              <option key={cancha.id} value={cancha.id}>{cancha.nombre}</option>
+              <option key={cancha.id} value={cancha.id}>
+                {cancha.nombre}
+              </option>
             ))}
           </select>
           {errors.cancha && (
@@ -228,7 +206,6 @@ const CreateGame = () => {
         {/* Campo Categoría */}
         <div className="form-field">
           <label className="form-label">
-            <span className="icon">🏆</span>
             Categoría *
           </label>
           <select
@@ -237,14 +214,16 @@ const CreateGame = () => {
             className={`form-select ${errors.categoria ? 'error' : ''}`}
           >
             <option value="">Seleccionar categoría</option>
-            {categorias.map(categoria => (
-              <option key={categoria.id} value={categoria.id}>{categoria.nombre}</option>
-            ))}
+            <option value="Tercera">Tercera</option>
+            <option value="Segunda">Segunda</option>
+            <option value="Primera B">Primera B</option>
+            <option value="Primera A">Primera A</option>
           </select>
           {errors.categoria && (
             <p className="error-message">{errors.categoria}</p>
           )}
         </div>
+
 
         {/* Mensaje de resultado */}
         {submitMessage && (

@@ -38,8 +38,6 @@ const Login = ({ onLogin, onNavigateToRegister, onForgotPassword }) => {
         return;
       }
 
-      console.log('Intentando login con:', email);
-
       const { data: authData, error: authError } = await supabase.auth.signInWithPassword(
         {
           email: email.trim().toLowerCase(),
@@ -69,9 +67,6 @@ const Login = ({ onLogin, onNavigateToRegister, onForgotPassword }) => {
         return;
       }
 
-      console.log('Login exitoso para:', authData.user.email);
-      console.log('User ID:', authData.user.id);
-
       await checkUserRoleAndNavigate(authData.user.id);
 
     } catch (err) {
@@ -85,7 +80,6 @@ const Login = ({ onLogin, onNavigateToRegister, onForgotPassword }) => {
   // verificacion de rol
   const checkUserRoleAndNavigate = async (userId) => {
     try {
-      console.log('Verificando rol para user_id:', userId);
 
       const { data: jugadorData } = await supabase
         .from('jugadores')
@@ -94,7 +88,6 @@ const Login = ({ onLogin, onNavigateToRegister, onForgotPassword }) => {
         .maybeSingle();
 
       if (jugadorData) {
-        console.log('Usuario es JUGADOR');
         navigate(ROUTES.usuario);
         return;
       }
@@ -106,7 +99,6 @@ const Login = ({ onLogin, onNavigateToRegister, onForgotPassword }) => {
         .maybeSingle();
 
       if (cancheroData) {
-        console.log('Usuario es CANCHERO');
         navigate(ROUTES.canchero);
         return;
       }

@@ -169,7 +169,6 @@
   cursor: not-allowed;
 }
 
-/* Nota de campos obligatorios */
 .required-fields {
   margin-top: 20px;
   font-size: 12px;
@@ -177,7 +176,6 @@
   text-align: left;
 }
 
-/* Animaciones */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -189,7 +187,6 @@
   }
 }
 
-/* Responsivo */
 @media (max-width: 480px) {
   .create-game-container {
     margin: 20px;
@@ -201,8 +198,7 @@
     font-size: 20px;
   }
   
-  .form-input,
-  .form-select {
+  .form-input,.form-select {
     padding: 10px;
   }
   
@@ -212,15 +208,11 @@
   }
 }
 
-/* Mejoras adicionales para accesibilidad */
-.form-input:focus-visible,
-.form-select:focus-visible,
-.submit-button:focus-visible {
+.form-input:focus-visible,.form-select:focus-visible,.submit-button:focus-visible {
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }
 
-/* Estados adicionales para mejor UX */
 .form-select option {
   padding: 8px;
 }
@@ -230,7 +222,6 @@
   opacity: 1;
 }
 
-/* Hover effects sutiles */
 .create-game-container:hover {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
   transition: box-shadow 0.3s ease;
