@@ -115,15 +115,15 @@ const CreateGame = ({ onClose }) => {
       setSubmitMessage("El partido fue creado exitosamente y ya está disponible para que otros jugadores se unan.");
       setSubmitSuccess(true);
 
-      setFormData({
-        fecha: '',
-        hora: '',
-        cancha: '',
-        categoria: ''
-      });
-
-      // Cerrar modal
-      onClose();
+      setTimeout(() => {
+        setFormData({
+          fecha: '',
+          hora: '',
+          cancha: '',
+          categoria: ''
+        });
+        onClose();
+      }, 2000);
 
     } catch (error) {
       setSubmitMessage("Ocurrió un error al crear el partido. Intente nuevamente.");
