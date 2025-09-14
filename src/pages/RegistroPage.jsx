@@ -226,7 +226,6 @@ const RegistroPage = () => {
 
 					// Simular redirección después de 3 segundos
 					setTimeout(() => {
-						console.log("Redirigiendo al login...");
 						navigate("/");
 					}, 3000);
 				} else {
@@ -269,7 +268,6 @@ const RegistroPage = () => {
 
 					// Simular redirección después de 3 segundos
 					setTimeout(() => {
-						console.log("Redirigiendo al login...");
 						navigate("/");
 					}, 3000);
 				} else {
