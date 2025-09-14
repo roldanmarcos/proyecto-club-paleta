@@ -158,7 +158,6 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
-  text-transform: lowercase;
 }
 
 .login-button:hover:not(:disabled) {
@@ -187,7 +186,6 @@
   padding: 5px;
   font-size: 14px;
   transition: opacity 0.3s ease;
-  text-transform: lowercase;
 }
 
 .link-button:hover {
