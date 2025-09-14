@@ -1,16 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import './HomeUsuario.css';
 import logo from '../../assets/clubpaleta-logoWhite.png';
 import logoUsuario from '../../assets/usuario.png';
 import { usePartidos } from '../../hooks/usePartidos'; 
 import { supabase } from '../../lib/supabaseClient';
-
+import CreateGame from '../CreateGame/CreateGame';
 
 const HomeUsuario = () => {
   
   const [jugadorId, setJugadorId] = useState(null);
   const [loadingUser, setLoadingUser] = useState(true);
   const [userError, setUserError] = useState(null);
+  const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
     const fetchJugadorId = async () => {
@@ -122,7 +123,7 @@ const HomeUsuario = () => {
         <div className="logo">
           <img src={logo} alt="Club Paleta" className="logo" />
         </div>
-        
+
         <div className="spacer"></div>
       </div>
 
@@ -209,15 +210,32 @@ const HomeUsuario = () => {
         </div>
 
         <div className="buttons-container">
-          <button className="action-button crear-partido">
+          <button
+            className="action-button crear-partido"
+            onClick={() => setShowModal(true)}
+          >
             Crear partido
           </button>
-          
+
           <button className="action-button mis-partidos">
             Mis partidos
           </button>
         </div>
       </div>
+
+      {showModal && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <button
+              className="close-button"
+              onClick={() => setShowModal(false)}
+            >
+              ✖
+            </button>
+            <CreateGame onClose={() => setShowModal(false)} />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
