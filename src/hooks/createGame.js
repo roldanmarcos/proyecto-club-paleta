@@ -1,6 +1,6 @@
 import { supabase } from "../lib/supabaseClient";
 
-export async function createGame({ fecha, hora, cancha, categoria, nombre_cancha }) {
+export async function createGame({ fecha, hora, categoria, nombre_cancha, cantidad }) {
   try {
     const { data: { user }, error: userError } = await supabase.auth.getUser();
     if (userError) throw userError;
@@ -24,6 +24,7 @@ export async function createGame({ fecha, hora, cancha, categoria, nombre_cancha
           categoria,
           jugador_id: jugador.id,
           estado: true,
+          cantidad_max: cantidad,
         }
       ])
       .select();

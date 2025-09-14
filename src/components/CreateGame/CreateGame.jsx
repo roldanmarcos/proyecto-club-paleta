@@ -9,7 +9,8 @@ const CreateGame = ({ onClose }) => {
     fecha: '',
     hora: '',
     cancha: '',
-    categoria: ''
+    categoria: '',
+    cantidad: '',
   });
 
   useEffect(() => {
@@ -44,7 +45,7 @@ const CreateGame = ({ onClose }) => {
   };
 
   const validateForm = () => {
-    if (!formData.fecha || !formData.hora || !formData.cancha || !formData.categoria) {
+    if (!formData.fecha || !formData.hora || !formData.cancha || !formData.categoria || !formData.cantidad) {
       setSubmitMessage('Por favor completar todos los campos obligatorios para crear el partido.');
       setSubmitSuccess(false);
       return false;
@@ -87,7 +88,8 @@ const CreateGame = ({ onClose }) => {
         hora: formData.hora,
         cancha_id: formData.cancha,
         nombre_cancha: canchaSeleccionada.nombre,
-        categoria: formData.categoria
+        categoria: formData.categoria,
+        cantidad: formData.cantidad,
       });
 
       setSubmitMessage("El partido fue creado exitosamente y ya está disponible para que otros jugadores se unan.");
@@ -98,7 +100,8 @@ const CreateGame = ({ onClose }) => {
           fecha: '',
           hora: '',
           cancha: '',
-          categoria: ''
+          categoria: '',
+          cantidad: ''
         });
         onClose();
       }, 2000);
@@ -189,6 +192,22 @@ const CreateGame = ({ onClose }) => {
             <option value="Segunda">Segunda</option>
             <option value="Primera B">Primera B</option>
             <option value="Primera A">Primera A</option>
+          </select>
+        </div>
+
+        {/* Campo Cantidad */}
+        <div className="form-field">
+          <label className="form-label">
+            Cantidad de Jugadores *
+          </label>
+          <select
+            value={formData.cantidad}
+            onChange={(e) => handleInputChange('cantidad', e.target.value)}
+            className="form-select"
+          >
+            <option value="">Seleccionar cantidad</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
           </select>
         </div>
 
