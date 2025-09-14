@@ -46,7 +46,7 @@ export function usePartidos(userId = null, showAll = false) {
         jugadores: {
           anotados: Array.isArray(partido.jugadores)
             ? partido.jugadores.length + 1
-            : 0,
+            : 1,
           total: partido.cantidad_max || 0,
         },
         creadorNombre: partido.jugador_id,
