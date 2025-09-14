@@ -20,7 +20,6 @@ const CreateGame = ({ onClose }) => {
     fetchCanchas();
   }, []);
 
-  const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
   const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -42,27 +41,12 @@ const CreateGame = ({ onClose }) => {
       ...prev,
       [field]: value
     }));
-    
-    if (errors[field]) {
-      setErrors(prev => ({
-        ...prev,
-        [field]: ''
-      }));
-    }
   };
 
   const validateForm = () => {
-    const newErrors = {};
-
-    if (!formData.fecha) newErrors.fecha = 'Campo obligatorio';
-    if (!formData.hora) newErrors.hora = 'Campo obligatorio';
-    if (!formData.cancha) newErrors.cancha = 'Campo obligatorio';
-    if (!formData.categoria) newErrors.categoria = 'Campo obligatorio';
-
-    if (Object.keys(newErrors).length > 0) {
+    if (!formData.fecha || !formData.hora || !formData.cancha || !formData.categoria) {
       setSubmitMessage('Por favor completar todos los campos obligatorios para crear el partido.');
       setSubmitSuccess(false);
-      setErrors(newErrors);
       return false;
     }
 
@@ -73,9 +57,6 @@ const CreateGame = ({ onClose }) => {
     if (fechaHoraSeleccionada <= unaHoraMasTarde) {
       setSubmitMessage('La fecha y hora del partido deben ser futuras.');
       setSubmitSuccess(false);
-      newErrors.fecha = 'Fecha/hora inválida';
-      newErrors.hora = 'Fecha/hora inválida';
-      setErrors(newErrors);
       return false;
     }
 
@@ -83,11 +64,9 @@ const CreateGame = ({ onClose }) => {
     if (!canchaValida) {
       setSubmitMessage('La cancha seleccionada no está disponible.');
       setSubmitSuccess(false);
-      newErrors.cancha = 'Cancha inválida';
-      setErrors(newErrors);
       return false;
     }
-    setErrors({});
+
     return true;
   };
 
@@ -101,16 +80,15 @@ const CreateGame = ({ onClose }) => {
     setIsSubmitting(true);
 
     try {
-    // Buscamos la cancha seleccionada
       const canchaSeleccionada = canchas.find(c => c.id.toString() === formData.cancha);
 
-      const partidoCreado = await createGame({
+      await createGame({
         fecha: formData.fecha,
         hora: formData.hora,
         cancha_id: formData.cancha,
         nombre_cancha: canchaSeleccionada.nombre,
         categoria: formData.categoria
-    });
+      });
 
       setSubmitMessage("El partido fue creado exitosamente y ya está disponible para que otros jugadores se unan.");
       setSubmitSuccess(true);
@@ -128,6 +106,8 @@ const CreateGame = ({ onClose }) => {
     } catch (error) {
       setSubmitMessage("Ocurrió un error al crear el partido. Intente nuevamente.");
       setSubmitSuccess(false);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -154,11 +134,8 @@ const CreateGame = ({ onClose }) => {
             value={formData.fecha}
             min={formatFechaMinima()}
             onChange={(e) => handleInputChange('fecha', e.target.value)}
-            className={`form-input ${errors.fecha ? 'error' : ''}`}
+            className="form-input"
           />
-          {errors.fecha && (
-            <p className="error-message">{errors.fecha}</p>
-          )}
         </div>
 
         {/* Campo Hora */}
@@ -169,16 +146,13 @@ const CreateGame = ({ onClose }) => {
           <select
             value={formData.hora}
             onChange={(e) => handleInputChange('hora', e.target.value)}
-            className={`form-select ${errors.hora ? 'error' : ''}`}
+            className="form-select"
           >
             <option value="">Seleccionar hora</option>
             {horasDisponibles.map(hora => (
               <option key={hora} value={hora}>{hora}</option>
             ))}
           </select>
-          {errors.hora && (
-            <p className="error-message">{errors.hora}</p>
-          )}
         </div>
 
         {/* Campo Cancha */}
@@ -189,7 +163,7 @@ const CreateGame = ({ onClose }) => {
           <select
             value={formData.cancha}
             onChange={(e) => handleInputChange('cancha', e.target.value)}
-            className={`form-select ${errors.cancha ? 'error' : ''}`}
+            className="form-select"
           >
             <option value="">Seleccionar cancha</option>
             {canchas.map(cancha => (
@@ -198,9 +172,6 @@ const CreateGame = ({ onClose }) => {
               </option>
             ))}
           </select>
-          {errors.cancha && (
-            <p className="error-message">{errors.cancha}</p>
-          )}
         </div>
 
         {/* Campo Categoría */}
@@ -211,7 +182,7 @@ const CreateGame = ({ onClose }) => {
           <select
             value={formData.categoria}
             onChange={(e) => handleInputChange('categoria', e.target.value)}
-            className={`form-select ${errors.categoria ? 'error' : ''}`}
+            className="form-select"
           >
             <option value="">Seleccionar categoría</option>
             <option value="Tercera">Tercera</option>
@@ -219,11 +190,7 @@ const CreateGame = ({ onClose }) => {
             <option value="Primera B">Primera B</option>
             <option value="Primera A">Primera A</option>
           </select>
-          {errors.categoria && (
-            <p className="error-message">{errors.categoria}</p>
-          )}
         </div>
-
 
         {/* Mensaje de resultado */}
         {submitMessage && (
