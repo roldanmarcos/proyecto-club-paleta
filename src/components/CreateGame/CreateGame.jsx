@@ -3,7 +3,7 @@ import './CreateGame.css';
 import { getCanchas } from '../../hooks/getCanchas';
 import { createGame } from'../../hooks/createGame';
 
-const CreateGame = ({ onClose }) => {
+const CreateGame = ({ onClose, onCreated }) => {
   const [canchas, setCanchas] = useState([]);
   const [formData, setFormData] = useState({
     fecha: '',
@@ -91,6 +91,8 @@ const CreateGame = ({ onClose }) => {
         categoria: formData.categoria,
         cantidad: formData.cantidad,
       });
+
+      if (onCreated) onCreated();
 
       setSubmitMessage("El partido fue creado exitosamente y ya está disponible para que otros jugadores se unan.");
       setSubmitSuccess(true);

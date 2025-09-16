@@ -232,7 +232,11 @@ const HomeUsuario = () => {
             >
               ✖
             </button>
-            <CreateGame onClose={() => setShowModal(false)} />
+            <CreateGame onClose={() => {
+          setShowModal(false);
+          refetch();              // 🔁 refresca la lista al cerrar
+        }}
+        onCreated={() => refetch()} />
           </div>
         </div>
       )}
