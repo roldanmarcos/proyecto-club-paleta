@@ -3,12 +3,12 @@ import { supabase } from "../lib/supabaseClient";
 
 export async function createGame({ fecha, hora, categoria, nombre_cancha, cancha_id, cantidad, posicion }) {
   try {
-    // Usuario
+    // Usuario autenticado
     const { data: { user }, error: userError } = await supabase.auth.getUser();
     if (userError) throw userError;
     if (!user) throw new Error("No hay usuario autenticado");
 
-    // Jugador
+    // Obtener jugador asociado al usuario
     const { data: jugador, error: jugadorError } = await supabase
       .from("jugadores")
       .select("id")
@@ -23,24 +23,25 @@ export async function createGame({ fecha, hora, categoria, nombre_cancha, cancha
         fecha,
         hora,
         nombre_cancha,
-        cancha_id,                       // <-- ahora lo guardamos
+        cancha_id,
         categoria,
-        jugador_id: jugador.id,          // creador
+        jugador_id: jugador.id,          // creador del partido
         estado: true,
-        cantidad_max: Number(cantidad),  // asegurar número
+        cantidad_max: Number(cantidad),
       }])
       .select();
     if (partidoError) throw partidoError;
 
     const partido = partidos[0];
 
-    // Reservar posición del creador (bloquea esa posición)
+    // Inscribir al creador con estado CONFIRMADO automáticamente
     const { error: inscError } = await supabase
       .from("inscripciones")
       .insert([{
         partido_id: partido.id,
         jugador_id: jugador.id,
-        posicion
+        posicion,
+        estado: 'confirmado'  // 🔥 El creador se confirma automáticamente
       }]);
     if (inscError) throw inscError;
 

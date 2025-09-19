@@ -12,6 +12,9 @@ const HomeUsuario = () => {
   const [loadingUser, setLoadingUser] = useState(true);
   const [userError, setUserError] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [solicitudesPendientes, setSolicitudesPendientes] = useState({});
+  const [loadingSolicitudes, setLoadingSolicitudes] = useState({});
+  const [direccionesCanchas, setDireccionesCanchas] = useState({});
 
   useEffect(() => {
     const fetchJugadorId = async () => {
@@ -93,8 +96,123 @@ const HomeUsuario = () => {
   const { partidos, loading, error, refetch } = usePartidos(jugadorId, true);
   const [expandedId, setExpandedId] = useState(null);
 
-  const toggleExpansion = (id) => {
-    setExpandedId(prev => (prev === id ? null : id));
+  // Función para cargar dirección de una cancha específica
+  const cargarDireccionCancha = async (nombreCancha) => {
+    if (direccionesCanchas[nombreCancha]) return; // Ya cargada
+    
+    try {
+      const { data: cancha, error } = await supabase
+        .from('cancheros')
+        .select('direccion')
+        .eq('nombre_cancha', nombreCancha)
+        .single();
+
+      if (error) {
+        console.error('Error cargando dirección de cancha:', error);
+        setDireccionesCanchas(prev => ({
+          ...prev,
+          [nombreCancha]: 'Dirección no disponible'
+        }));
+        return;
+      }
+
+      setDireccionesCanchas(prev => ({
+        ...prev,
+        [nombreCancha]: cancha?.direccion || 'Dirección no disponible'
+      }));
+    } catch (err) {
+      console.error('Error:', err);
+      setDireccionesCanchas(prev => ({
+        ...prev,
+        [nombreCancha]: 'Dirección no disponible'
+      }));
+    }
+  };
+
+  // Función para cargar inscripciones pendientes de un partido específico
+  const cargarSolicitudesPendientes = async (partidoId) => {
+    if (solicitudesPendientes[partidoId]) return; // Ya cargadas
+    
+    setLoadingSolicitudes(prev => ({ ...prev, [partidoId]: true }));
+    
+    try {
+      const { data: inscripciones, error } = await supabase
+        .from('inscripciones')
+        .select(`
+          id,
+          estado,
+          posicion,
+          jugadores (
+            nombre,
+            categoria
+          )
+        `)
+        .eq('partido_id', partidoId)
+        .eq('estado', 'pendiente');
+
+      if (error) {
+        console.error('Error cargando inscripciones pendientes:', error);
+        return;
+      }
+
+      setSolicitudesPendientes(prev => ({
+        ...prev,
+        [partidoId]: inscripciones || []
+      }));
+    } catch (err) {
+      console.error('Error:', err);
+    } finally {
+      setLoadingSolicitudes(prev => ({ ...prev, [partidoId]: false }));
+    }
+  };
+
+  const toggleExpansion = (partido) => {
+    const isCurrentlyExpanded = expandedId === partido.id;
+    
+    if (isCurrentlyExpanded) {
+      setExpandedId(null);
+    } else {
+      setExpandedId(partido.id);
+      // Cargar dirección de la cancha
+      if (partido.nombre_cancha) {
+        cargarDireccionCancha(partido.nombre_cancha);
+      }
+      // Si soy el creador del partido, cargar solicitudes pendientes
+      if (partido.esPropio) {
+        cargarSolicitudesPendientes(partido.id);
+      }
+    }
+  };
+
+  // Función para formatear fecha (dd/MM/yy para detalle)
+  const formatearFechaDetalle = (fecha) => {
+    if (!fecha) return 'Fecha no disponible';
+    try {
+      // Si la fecha ya viene en formato YYYY-MM-DD
+      const [year, month, day] = fecha.split('-');
+      if (year && month && day) {
+        const yearShort = year.slice(-2);
+        return `${day}/${month}/${yearShort}`;
+      }
+      
+      // Si es un objeto Date
+      const date = new Date(fecha);
+      if (isNaN(date.getTime())) return 'Fecha no disponible';
+      
+      const dia = date.getDate().toString().padStart(2, '0');
+      const mes = (date.getMonth() + 1).toString().padStart(2, '0');
+      const año = date.getFullYear().toString().slice(-2);
+      return `${dia}/${mes}/${año}`;
+    } catch (error) {
+      console.error('Error formateando fecha:', error);
+      return 'Fecha no disponible';
+    }
+  };
+
+  // Función para formatear hora (HH:mm)
+  const formatearHora = (hora) => {
+    if (!hora) return 'Hora no disponible';
+    return hora.slice(0, 5); // Toma solo HH:mm
   };
 
   // Si todavía no resolvimos el usuario
@@ -148,7 +266,7 @@ const HomeUsuario = () => {
                     <div key={partido.id} className="match-item">
                       <div 
                         className="match-main-row"
-                        onClick={() => toggleExpansion(partido.id)}
+                        onClick={() => toggleExpansion(partido)}
                       >
                         <div className="match-info">
                           <div className="lugar">{partido.lugar}</div>
@@ -164,7 +282,20 @@ const HomeUsuario = () => {
                             </div>
                           )}
                         </div>
-                        <div className={`expand-icon ${isExpanded ? 'expanded' : ''}`}>+</div>
+                        <div style={{
+                          fontSize: '18px',
+                          fontWeight: 'bold',
+                          cursor: 'pointer',
+                          userSelect: 'none',
+                          transition: 'transform 0.2s ease',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: '30px',
+                          height: '30px'
+                        }}>
+                          {isExpanded ? '✕' : '+'}
+                        </div>
                       </div>
 
                       {isExpanded && (
@@ -177,19 +308,102 @@ const HomeUsuario = () => {
                             
                             <div className="info-item">
                               <strong>⏰ Hora:</strong>
-                              <div>{partido.hora}</div>
+                              <div>{formatearHora(partido.hora)}</div>
                             </div>
                             
-                            <div className="info-item">
-                              <strong>🏆 Categoría:</strong>
-                              <div>{partido.categoria || 'General'}</div>
-                            </div>
+                            {partido.categoria && (
+                              <div className="info-item">
+                                <strong>🏆 Categoría:</strong>
+                                <div>{partido.categoria}</div>
+                              </div>
+                            )}
+                            
+                            {/* <div className="info-item">
+                              <strong>📍 Dirección:</strong>
+                              <div>{direccionesCanchas[partido.nombre_cancha] || 'Cargando dirección...'}</div>
+                            </div> */}
                             
                             <div className="info-item">
                               <strong>👥 Jugadores:</strong>
                               <div>{partido.jugadores.anotados}/{partido.jugadores.total} confirmados</div>
                             </div>
                           </div>
+
+                          {/* Inscripciones pendientes - Solo si soy el creador */}
+                          {partido.esPropio && (
+                            <div style={{
+                              marginTop: '20px',
+                              backgroundColor: '#f5f5f5',
+                              borderRadius: '8px',
+                              padding: '15px',
+                              border: '1px solid #ddd'
+                            }}>
+                              <h4 style={{
+                                margin: '0 0 15px 0',
+                                fontSize: '16px',
+                                fontWeight: '600',
+                                color: '#333'
+                              }}>Solicitudes Pendientes</h4>
+                              
+                              {loadingSolicitudes[partido.id] ? (
+                                <div style={{
+                                  color: '#666',
+                                  fontStyle: 'italic',
+                                  textAlign: 'center',
+                                  padding: '10px'
+                                }}>Cargando solicitudes...</div>
+                              ) : solicitudesPendientes[partido.id]?.length > 0 ? (
+                                <div style={{
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '8px'
+                                }}>
+                                  {solicitudesPendientes[partido.id].map((inscripcion) => (
+                                    <div key={inscripcion.id} style={{
+                                      display: 'grid',
+                                      gridTemplateColumns: '1fr 1fr 1fr',
+                                      gap: '10px',
+                                      padding: '8px 0',
+                                      alignItems: 'center',
+                                      borderBottom: '1px solid #e0e0e0'
+                                    }}>
+                                      <div style={{
+                                        fontWeight: '600',
+                                        color: '#333',
+                                        fontSize: '14px'
+                                      }}>
+                                        {inscripcion.jugadores.nombre}
+                                      </div>
+                                      <div style={{
+                                        color: '#666',
+                                        fontSize: '13px',
+                                        textAlign: 'center'
+                                      }}>
+                                        {inscripcion.jugadores.categoria}
+                                      </div>
+                                      <div style={{
+                                        color: '#555',
+                                        fontSize: '13px',
+                                        textAlign: 'right',
+                                        fontStyle: 'italic'
+                                      }}>
+                                        {inscripcion.posicion}
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <div style={{
+                                  color: '#999',
+                                  textAlign: 'center',
+                                  fontStyle: 'italic',
+                                  padding: '10px'
+                                }}>
+                                  No hay solicitudes pendientes
+                                </div>
+                              )}
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
