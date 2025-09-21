@@ -216,10 +216,6 @@ const HomeUsuario = () => {
 			setExpandedId(null);
 		} else {
 			setExpandedId(partido.id);
-			// Cargar dirección de la cancha
-			if (partido.nombre_cancha) {
-				cargarDireccionCancha(partido.nombre_cancha);
-			}
 			// Si soy el creador del partido, cargar solicitudes pendientes
 			if (partido.esPropio) {
 				cargarSolicitudesPendientesDetalle(partido.id);
@@ -427,6 +423,11 @@ const HomeUsuario = () => {
 															<strong>⏰ Hora:</strong>
 															<div>{formatearHora(partido.hora)}</div>
 														</div>
+
+                            <div className="info-item">
+                              <strong>📍 Dirección:</strong>
+                              <div>{partido.direccion}</div>
+                            </div>
 
 														{partido.categoria && (
 															<div className="info-item">
