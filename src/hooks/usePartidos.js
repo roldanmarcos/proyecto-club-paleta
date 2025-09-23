@@ -73,7 +73,7 @@ export function usePartidos(userId = null, showAll = false) {
           }
 
           const jugadoresConfirmados = inscripcionesConfirmadas?.length || 0;
-          const jugadoresAnotados = jugadoresConfirmados + 1; // +1 por el creador
+          const jugadoresAnotados = jugadoresConfirmados;
 
           const estaConfirmado =
             userId &&
@@ -99,11 +99,9 @@ export function usePartidos(userId = null, showAll = false) {
             nombre_cancha: partido.nombre_cancha,
             direccion: direccionByCancha[partido.nombre_cancha] || "Dirección no disponible",
             hora: partido.hora ? partido.hora.slice(0, 5) : "",
-            fecha: new Date(partido.fecha).toLocaleDateString("es-ES", {
-              day: "2-digit",
-              month: "2-digit",
-              year: "2-digit",
-            }),
+            fecha: partido.fecha
+              ? partido.fecha.split("-").reverse().join("/")
+              : "",
             fechaCompleta: partido.fecha,
             horaCompleta: partido.hora,
             jugadores: {
