@@ -154,7 +154,7 @@ export function useInscripciones() {
 					.from("inscripciones")
 					.select("posicion")
 					.eq("partido_id", partidoId)
-					.in("estado", ["pendiente", "confirmado"]);
+					.in("estado", ["confirmado"]);
 
 				if (error) throw error;
 
