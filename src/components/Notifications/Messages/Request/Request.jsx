@@ -1,22 +1,40 @@
 import "./Request.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAcceptRequest } from "../../../../hooks/useAcceptRequest";
+import { supabase } from "../../../../lib/supabaseClient";
 
-const Request = ({ id, name, lastname, category, position, initialStatus }) => {
+const Request = ({ id, name, lastname, category, position }) => {
   const { updateRequest, loading } = useAcceptRequest();
-  
-  // Inicializamos con "pendiente" si initialStatus es undefined
-  const [status, setStatus] = useState(initialStatus ?? "pendiente");
+  const [status, setStatus] = useState(null);
+
+  useEffect(() => {
+    const fetchStatus = async () => {
+      if (!id) return;
+      const { data, error } = await supabase
+        .from("inscripciones")
+        .select("estado")
+        .eq("id", id)
+        .single();
+
+      if (!error && data) {
+        setStatus(data.estado);
+      }
+    };
+
+    fetchStatus();
+  }, [id]);
 
   const handleAccept = async () => {
-    await updateRequest(id, "confirmado");
-    setStatus("confirmado");
+    const updated = await updateRequest(id, "confirmado");
+    if (updated) setStatus("confirmado");
   };
 
   const handleReject = async () => {
-    await updateRequest(id, "rechazado");
-    setStatus("rechazado");
+    const updated = await updateRequest(id, "rechazado");
+    if (updated) setStatus("rechazado");
   };
+
+  if (status === null) return null;
 
   return (
     <div className="request-container">
