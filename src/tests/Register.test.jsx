@@ -3,8 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { supabase } from "../lib/supabaseClient";
 import RegistroPage from "../../src/pages/RegistroPage";
 
-describe("Login component", () => {
-  test("Aparece El titulo Registro", () => {
+describe("Register component", () => {
+  test("Aparece el titulo Registro", () => {
     render(<RegistroPage />);
     
     expect(screen.getByText("Registro")).toBeInTheDocument();
