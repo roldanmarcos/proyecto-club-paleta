@@ -1,0 +1,168 @@
+.solicitud-modal {
+    background-color: white;
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+  
+  .solicitud-modal h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-group label {
+    display: block;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+  
+  .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    background-color: #f8f9fa;
+    color: #333;
+    transition: all 0.3s ease;
+  }
+  
+  .form-group select:focus {
+    outline: none;
+    border-color: #87bf7b;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(135, 191, 123, 0.1);
+  }
+  
+  .loading-posiciones {
+    padding: 0.75rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #f8f9fa;
+    color: #666;
+    font-style: italic;
+    text-align: center;
+  }
+  
+  .submit-button {
+    width: 100%;
+    background-color: #87bf7b;
+    color: white;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .submit-button:hover:not(:disabled) {
+    background-color: #6da963;
+    transform: translateY(-1px);
+  }
+  
+  .submit-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .error-message {
+    background-color: #fee;
+    color: #c53030;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    border: 1px solid #fed7d7;
+    font-size: 0.9rem;
+  }
+  
+  .warning-message {
+    background-color: #fffbeb;
+    color: #92400e;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    border: 1px solid #fcd34d;
+    font-size: 0.9rem;
+  }
+  
+  .success-message {
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  
+  .success-message h3 {
+    color: #87bf7b;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .success-message p {
+    color: #555;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  
+  .close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s ease;
+  }
+  
+  .close-button:hover {
+    color: #333;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .solicitud-modal {
+      padding: 1.5rem;
+      max-width: 350px;
+    }
+    
+    .solicitud-modal h2 {
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+    
+    .form-group select,
+    .loading-posiciones {
+      padding: 0.65rem 0.9rem;
+      font-size: 0.95rem;
+    }
+    
+    .submit-button {
+      padding: 0.65rem 0.9rem;
+      font-size: 0.95rem;
+    }
+    
+    .success-message h3 {
+      font-size: 1.3rem;
+    }
+    
+    .success-message p {
+      font-size: 1rem;
+    }
+  }
