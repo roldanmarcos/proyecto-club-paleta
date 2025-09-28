@@ -43,9 +43,44 @@
 
 /* Elemento individual */
 .notification-item {
-  padding: 6px;
+  position: relative;
+  padding: 12px 40px 12px 12px; /* Más padding a la derecha para el botón */
   border-bottom: 1px solid #eee;
   font-size: 14px;
+  min-height: 60px; /* Altura mínima para dar espacio */
+  display: flex;
+  align-items: flex-start;
+}
+
+.delete-notification-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: rgba(255, 0, 0, 0.1);
+  color: #ff4444;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+  flex-shrink: 0; /* No se reduce el tamaño */
+}
+
+.delete-notification-btn:hover {
+  background: rgba(255, 0, 0, 0.2);
+  color: #cc0000;
+  transform: scale(1.1);
+}
+
+.delete-notification-btn:active {
+  transform: scale(0.95);
 }
 
 .notification-item:last-child {
@@ -54,6 +89,12 @@
 
 .notification-item:hover {
   background: #f9f9f9;
+}
+
+/* Contenedor del contenido de la notificación */
+.notification-content {
+  flex: 1;
+  width: 100%;
 }
 
 /* Estado vacío */
