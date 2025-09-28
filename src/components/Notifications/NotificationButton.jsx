@@ -45,14 +45,39 @@ export default function NotificationButton({ jugadorId }) {
     };
   }, [jugadorId]);
 
+  // Badge si hay notificaciones no leídas
+  const hasNew = notifications.some(n => !n.leida);
+
+  // Función para abrir/cerrar panel y marcar como leídas
+  const handleToggle = async () => {
+    setOpen(prevOpen => !prevOpen);
+
+    if (!open) { // Si se va a abrir
+      const notReadIds = notifications.filter(n => !n.Leido).map(n => n.id);
+      if (notReadIds.length > 0) {
+        // Actualizamos en la BD
+        await supabase
+          .from("notificaciones")
+          .update({ leida: true })
+          .in("id", notReadIds);
+
+        // Actualizamos localmente
+        setNotifications(prev =>
+          prev.map(n => ({ ...n, leida: true }))
+        );
+      }
+    }
+  };
+
   return (
     <div className="notification-container">
       {/* Botón con tu ícono */}
       <div 
-        className="notification-icon" 
-        onClick={() => setOpen(!open)}
+        className={`notification-icon ${hasNew ? "has-new" : ""}`}
+        onClick={handleToggle}
       >
         <img src={NotificationLogo} alt="Notificaciones" />
+        {hasNew && <span className="notification-badge"></span>}
       </div>
 
       {/* Lista desplegable */}
