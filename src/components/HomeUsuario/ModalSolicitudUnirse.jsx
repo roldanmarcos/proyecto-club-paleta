@@ -16,10 +16,10 @@ const ModalSolicitudUnirse = ({ partido, onClose, onSuccess }) => {
 	} = useInscripciones();
 
 	const posicionesLabels = {
-		"saguero 1": "Saguero 1",
-		"delantero 1": "Delantero 1",
-		"saguero 2": "Saguero 2",
-		"delantero 2": "Delantero 2",
+		"Saguero 1": "Saguero 1",
+		"Delantero 1": "Delantero 1",
+		"Saguero 2": "Saguero 2",
+		"Delantero 2": "Delantero 2",
 		medio: "Medio",
 	};
 

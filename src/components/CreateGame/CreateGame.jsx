@@ -4,8 +4,8 @@ import './CreateGame.css';
 import { getCanchas } from '../../hooks/getCanchas';
 import { createGame } from'../../hooks/createGame';
 
-const POS_4 = ['saguero 1', 'delantero 1', 'saguero 2', 'delantero 2'];
-const POS_5 = [...POS_4, 'medio'];
+const POS_4 = ['Saguero 1', 'Delantero 1', 'Saguero 2', 'Delantero 2'];
+const POS_5 = [...POS_4, 'Medio'];
 
 const CreateGame = ({ onClose, onCreated }) => {
   const [canchas, setCanchas] = useState([]);
@@ -15,7 +15,7 @@ const CreateGame = ({ onClose, onCreated }) => {
     cancha: '',
     categoria: '',
     cantidad: '',
-    posicion: '',      // <-- NUEVO
+    posicion: '',     
   });
 
   useEffect(() => {
@@ -113,11 +113,11 @@ const CreateGame = ({ onClose, onCreated }) => {
       await createGame({
         fecha: formData.fecha,
         hora: formData.hora,
-        cancha_id: Number(formData.cancha),   // <-- ahora se guarda
+        cancha_id: Number(formData.cancha),   
         nombre_cancha: canchaSeleccionada.nombre,
         categoria: formData.categoria,
         cantidad: formData.cantidad,
-        posicion: formData.posicion          // <-- NUEVO
+        posicion: formData.posicion          
       });
 
       if (onCreated) onCreated();
