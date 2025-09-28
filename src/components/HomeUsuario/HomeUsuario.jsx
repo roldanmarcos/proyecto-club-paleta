@@ -7,6 +7,7 @@ import { useInscripciones } from "../../hooks/useInscripciones";
 import { supabase } from "../../lib/supabaseClient";
 import CreateGame from "../CreateGame/CreateGame";
 import ModalSolicitudUnirse from "./ModalSolicitudUnirse";
+import NotificationButton from "../Notifications/NotificationButton";
 
 const HomeUsuario = () => {
 	const [jugadorId, setJugadorId] = useState(null);
@@ -19,6 +20,7 @@ const HomeUsuario = () => {
 	const [jugadoresConfirmados, setJugadoresConfirmados] = useState({});
 	const [loadingSolicitudes, setLoadingSolicitudes] = useState({});
 	const [direccionesCanchas, setDireccionesCanchas] = useState({});
+	const [showNotifications, setNotifications] = useState(false);
 
 	const { verificarSolicitudPendiente, verificarJugadorConfirmado } =
 		useInscripciones();
@@ -350,7 +352,7 @@ const HomeUsuario = () => {
 					<img src={logo} alt="Club Paleta" className="logo" />
 				</div>
 
-				<div className="spacer"></div>
+				<NotificationButton jugadorId={jugadorId}/>
 			</div>
 
 			<div className="main-content">
