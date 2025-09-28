@@ -15,8 +15,7 @@ export default function NotificationList({ notifications, onDeleteNotification }
           : notification.payload
         : {};
       
-      const canDelete = payload.estado !== "pendiente";
-      return canDelete;
+      return payload.estado !== "pendiente";
       
       }
     

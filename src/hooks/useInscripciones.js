@@ -163,8 +163,8 @@ export function useInscripciones() {
 				// Definir todas las posiciones posibles según la cantidad
 				const todasLasPosiciones =
 					cantidadMax === 5
-						? ["saguero 1", "delantero 1", "saguero 2", "delantero 2", "medio"]
-						: ["saguero 1", "delantero 1", "saguero 2", "delantero 2"];
+						? ["Saguero 1", "Delantero 1", "Saguero 2", "Delantero 2", "Medio"]
+						: ["Saguero 1", "Delantero 1", "Saguero 2", "Delantero 2"];
 
 				return todasLasPosiciones.filter(
 					(pos) => !posicionesOcupadas.includes(pos)
