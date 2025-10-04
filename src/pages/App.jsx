@@ -4,6 +4,7 @@ import Login from "../components/Login/Login";
 import HomeUsuario from '../components/HomeUsuario/HomeUsuario';
 import HomeCanchero from '../components/HomeCanchero/HomeCanchero';
 import RegistroPage from "./RegistroPage";
+import DeterminedGames from '../components/DeterminedGames/DeterminedGames';
 
 function App() {
   return (
@@ -14,12 +15,15 @@ function App() {
 
         {/* Registro */}
         <Route path="/registro" element={<RegistroPage />} />
-
+        
         {/* Home de Jugador */}
         <Route path="/home-usuario" element={<HomeUsuario/>} />
 
         {/* Home de Canchero */}
         <Route path="/home-canchero" element={<HomeCanchero />} />
+
+         <Route path="/determined-games" element={<DeterminedGames />} />
+         
       </Routes>
     </Router>
   );
