@@ -36,144 +36,123 @@ export default function DeterminedGames() {
 
   const canchaDisplay = (p) => p?.cancha || p?.nombre_cancha || 'la cancha asignada';
 
-  const handleAceptar = async () => {
-    if (!selectedPartido) return;
+ const handleAceptar = async () => {
+  if (!selectedPartido?.id) return;
 
-    try {
-      // 1) Confirmar partido (estado = true)
-      const { error: updateError } = await supabase
-        .from('partidos')
-        .update({ estado: true })
-        .eq('id', selectedPartido.id);
+  try {
+    // 1) Actualizar el partido con cancha_validacion = 'confirmado'
+    const { error: updateError } = await supabase
+      .from('partidos')
+      .update({ determinacion: 'confirmado' })
+      .eq('id', selectedPartido.id);
 
-      if (updateError) {
-        console.error(updateError);
-        alert('No se pudo confirmar el partido. Intentalo de nuevo.');
-        return;
-      }
-
-      // 2) Obtener inscriptos
-      const { data: inscriptos, error: inscError } = await supabase
-        .from('inscripciones')
-        .select('jugador_id, nombre, apellido')
-        .eq('partido_id', selectedPartido.id);
-
-      if (inscError) {
-        console.error(inscError);
-        alert('El partido se confirmó, pero no se pudieron generar las notificaciones.');
-      } else if (inscriptos && inscriptos.length > 0) {
-        // 3) Insertar notificaciones
-        const fechaTxt = toDDMMYY(selectedPartido.fecha);
-        const horaTxt = selectedPartido.hora;
-        const canchaTxt = canchaDisplay(selectedPartido);
-
-        const notifsPayload = inscriptos.map((i) => ({
-          jugador_id: i.jugador_id,
-          tipo: 'respuesta_inscripcion',
-          payload: {
-            estado: 'aceptado',
-            nombre: i.nombre,
-            apellido: i.apellido,
-            cancha: canchaTxt,
-            fecha: fechaTxt,
-            hora: horaTxt,
-            mensaje: `✅ Se confirmó tu partido en ${canchaTxt} el ${fechaTxt} a las ${horaTxt}.`
-          }
-        }));
-
-        const { error: notifError } = await supabase
-          .from('notificaciones')
-          .insert(notifsPayload);
-
-        if (notifError) {
-          console.error(notifError);
-          alert('El partido se confirmó, pero hubo un problema al enviar notificaciones.');
-        }
-      }
-
-      // 4) Sacar partido de la lista
-      setPartidos((prev) => prev.filter((p) => p.id !== selectedPartido.id));
-
-      // 5) Cerrar modal
-      handleCloseModal();
-    } catch (e) {
-      console.error(e);
-      alert('Ocurrió un error inesperado al confirmar el partido.');
-    }
-  };
-
-  const handleRechazar = async () => {
-    if (!selectedPartido) return;
-
-    const motivoTrim = (motivo || '').trim();
-    if (!motivoTrim) {
-      alert('Debes ingresar un motivo para rechazar el partido.');
+    if (updateError) {
+      console.error(updateError);
+      alert('No se pudo confirmar el partido.');
       return;
     }
 
-    try {
-      // 1) Rechazar partido (estado = false)
-      const { error: updateError } = await supabase
-        .from('partidos')
-        .update({ estado: false })
-        .eq('id', selectedPartido.id);
+    // 2) Obtener datos del partido para notificación
+    const { data: partidoData, error: partidoError } = await supabase
+      .from('partidos')
+      .select('fecha, hora, nombre_cancha')
+      .eq('id', selectedPartido.id)
+      .maybeSingle();
 
-      if (updateError) {
-        console.error(updateError);
-        alert('No se pudo rechazar el partido. Intentalo de nuevo.');
-        return;
-      }
-
-      // 2) Obtener inscriptos
-      const { data: inscriptos, error: inscError } = await supabase
-        .from('inscripciones')
-        .select('jugador_id, nombre, apellido')
-        .eq('partido_id', selectedPartido.id);
-
-      if (inscError) {
-        console.error(inscError);
-        alert('El partido se rechazó, pero no se pudieron generar las notificaciones.');
-      } else if (inscriptos && inscriptos.length > 0) {
-        // 3) Insertar notificaciones
-        const fechaTxt = toDDMMYY(selectedPartido.fecha);
-        const horaTxt = selectedPartido.hora;
-        const canchaTxt = canchaDisplay(selectedPartido);
-
-        const notifsPayload = inscriptos.map((i) => ({
-          jugador_id: i.jugador_id,
-          tipo: 'respuesta_inscripcion',
-          payload: {
-            estado: 'rechazado',
-            nombre: i.nombre,
-            apellido: i.apellido,
-            cancha: canchaTxt,
-            fecha: fechaTxt,
-            hora: horaTxt,
-            motivo: motivoTrim,
-            mensaje: `❌ Tu partido en ${canchaTxt} el ${fechaTxt} a las ${horaTxt} fue rechazado. Motivo: ${motivoTrim}.`
-          }
-        }));
-
-        const { error: notifError } = await supabase
-          .from('notificaciones')
-          .insert(notifsPayload);
-
-        if (notifError) {
-          console.error(notifError);
-          alert('El partido se rechazó, pero hubo un problema al enviar notificaciones.');
-        }
-      }
-
-      // 4) Sacar partido de la lista
-      setPartidos((prev) => prev.filter((p) => p.id !== selectedPartido.id));
-
-      // 5) Cerrar modal
-      handleCloseModal();
-    } catch (e) {
-      console.error(e);
-      alert('Ocurrió un error inesperado al rechazar el partido.');
+    if (partidoError || !partidoData) {
+      console.error(partidoError);
+      alert('No se pudo obtener información del partido.');
+      return;
     }
-  };
+
+    const fechaTxt = toDDMMYY(partidoData.fecha);
+    const horaTxt = partidoData.hora;
+    const canchaTxt = partidoData.nombre_cancha || 'la cancha asignada';
+
+    // 3) Obtener jugadores confirmados de la tabla inscripciones
+    const { data: inscriptos, error: inscError } = await supabase
+      .from('inscripciones')
+      .select('jugador_id')
+      .eq('partido_id', selectedPartido.id)
+      .eq('estado', 'confirmado');
+
+    if (inscError) {
+      console.error(inscError);
+      return;
+    }
+
+    if (!inscriptos || inscriptos.length === 0) return;
+
+  
+
+    // 5) Actualizar UI
+    setPartidos((prev) => prev.filter((p) => p.id !== selectedPartido.id));
+    handleCloseModal();
+
+  } catch (e) {
+    console.error(e);
+    alert('Ocurrió un error al confirmar el partido.');
+  }
+};
+
+  const handleRechazar = async () => {
+  if (!selectedPartido?.id) return;
+
+
+
+  try {
+    // 1) Actualizar el partido con cancha_validacion = 'rechazado'
+    const { error: updateError } = await supabase
+      .from('partidos')
+      .update({ determinacion: 'rechazado' })
+      .eq('id', selectedPartido.id);
+
+    if (updateError) {
+      console.error(updateError);
+      alert('No se pudo rechazar el partido.');
+      return;
+    }
+
+    // 2) Obtener datos del partido para notificación
+    const { data: partidoData, error: partidoError } = await supabase
+      .from('partidos')
+      .select('fecha, hora, nombre_cancha')
+      .eq('id', selectedPartido.id)
+      .maybeSingle();
+
+    if (partidoError || !partidoData) {
+      console.error(partidoError);
+      alert('No se pudo obtener información del partido.');
+      return;
+    }
+
+    const fechaTxt = toDDMMYY(partidoData.fecha);
+    const horaTxt = partidoData.hora;
+    const canchaTxt = partidoData.nombre_cancha || 'la cancha asignada';
+
+    // 3) Obtener jugadores de la tabla inscripciones
+    const { data: inscriptos, error: inscError } = await supabase
+      .from('inscripciones')
+      .select('jugador_id')
+      .eq('partido_id', selectedPartido.id);
+
+    if (inscError) {
+      console.error(inscError);
+      return;
+    }
+
+    if (!inscriptos || inscriptos.length === 0) return;
+
+
+    // 5) Actualizar UI
+    setPartidos((prev) => prev.filter((p) => p.id !== selectedPartido.id));
+    handleCloseModal();
+
+  } catch (e) {
+    console.error(e);
+    alert('Ocurrió un error al rechazar el partido.');
+  }
+};
 
   return (
     <div className="dpage-container">
@@ -215,7 +194,7 @@ export default function DeterminedGames() {
                     <div className="partido-accionesDG">
                       <button
                         className="btn-determinarDG"
-                        onClick={() => handleAceptar(partido)}
+                        onClick={() => handleOpenModal(partido)}
                       >
                         Determinar partido
                       </button>
