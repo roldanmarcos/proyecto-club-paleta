@@ -12,23 +12,34 @@ export function useDeterminedGames() {
         setLoading(true);
         setError(null);
 
-        
-        const {
-          data: { user },
-          error: userError,
-        } = await supabase.auth.getUser();
+        // 1️⃣ Obtener usuario logueado
+        const { data: authData, error: userError } = await supabase.auth.getUser();
         if (userError) throw userError;
-        if (!user) throw new Error("Usuario no logueado");
+        const user = authData.user;
 
-        
+        if (!user) {
+          throw new Error("Usuario no logueado");
+        }
+        console.log("Usuario logueado:", user);
+
+        // 2️⃣ Obtener canchero asociado al usuario
         const { data: canchero, error: cancheroError } = await supabase
           .from("cancheros")
           .select("id, nombre_cancha")
           .eq("user_id", user.id)
-          .single();
-        if (cancheroError) throw cancheroError;
+          .maybeSingle(); // ✅ permite 0 o 1 registro
 
-        
+        if (cancheroError) throw cancheroError;
+        console.log("Canchero encontrado:", canchero);
+
+        if (!canchero) {
+          console.warn("Usuario logueado no tiene canchero asociado. No se cargarán partidos.");
+          setPartidos([]);
+          setLoading(false);
+          return;
+        }
+
+        // 3️⃣ Obtener partidos de la cancha del canchero
         const { data: partidosData, error: partidosError } = await supabase
           .from("partidos")
           .select(`
@@ -43,42 +54,47 @@ export function useDeterminedGames() {
           .eq("cancha_id", canchero.id);
 
         if (partidosError) throw partidosError;
+        console.log("Partidos encontrados:", partidosData);
 
-        
+        // 4️⃣ Obtener datos de los creadores de partidos
         const idsCreadores = [
           ...new Set((partidosData || []).map((p) => p.jugador_id)),
         ];
 
-        const { data: jugadoresData } = await supabase
-          .from("jugadores")
-          .select("id, nombre, apellido")
-          .in("id", idsCreadores);
+        let jugadoresMap = {};
+        if (idsCreadores.length > 0) {
+          const { data: jugadoresData } = await supabase
+            .from("jugadores")
+            .select("id, nombre, apellido")
+            .in("id", idsCreadores);
 
-        const jugadoresMap = Object.fromEntries(
-          (jugadoresData || []).map((j) => [j.id, `${j.nombre} ${j.apellido}`])
-        );
+          jugadoresMap = Object.fromEntries(
+            (jugadoresData || []).map((j) => [j.id, `${j.nombre} ${j.apellido}`])
+          );
+        }
 
-      
+        // 5️⃣ Obtener inscripciones confirmadas
         const idsPartidos = (partidosData || []).map((p) => p.id);
-        const { data: inscripcionesData, error: inscripcionesError } =
-          await supabase
+        let inscripcionesData = [];
+        if (idsPartidos.length > 0) {
+          const { data, error: inscripcionesError } = await supabase
             .from("inscripciones")
             .select("partido_id")
             .in("partido_id", idsPartidos)
             .eq("estado", "confirmado");
 
-        if (inscripcionesError) throw inscripcionesError;
+          if (inscripcionesError) throw inscripcionesError;
+          inscripcionesData = data || [];
+        }
 
-       
         const jugadoresPorPartido = inscripcionesData.reduce((acc, insc) => {
           acc[insc.partido_id] = (acc[insc.partido_id] || 0) + 1;
           return acc;
         }, {});
 
-        
+        // 6️⃣ Mapear partidos con todos los datos
         const partidosConDatos = (partidosData || []).map((p) => {
           const [year, month, day] = (p.fecha || "").split("-");
-
           return {
             id: p.id,
             fecha: p.fecha ? `${day}/${month}` : "",
@@ -93,7 +109,8 @@ export function useDeterminedGames() {
         setPartidos(partidosConDatos);
       } catch (err) {
         console.error("Error en useDeterminedGames:", err);
-        setError(err.message);
+        setError(err.message || "Error desconocido");
+        setPartidos([]);
       } finally {
         setLoading(false);
       }
