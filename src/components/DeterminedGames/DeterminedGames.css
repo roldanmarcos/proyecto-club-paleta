@@ -1,33 +1,22 @@
 
-.page-container {
+.dpage-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   background-color: #fffdf2;
 }
 
-.profile-icon {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.profile-placeholder {
-  font-size: 24px;
-}
-
-.logo {
+ 
+.logoDg {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 1rem;
-  margin-bottom: 0rem; 
+  margin-top: -1rem;
+  margin-bottom: -2rem; 
 }
 
-.logo-img {
- width: 250px;  
+.logo-dg {
+ width: 200px;  
 height: auto;
 }
 
@@ -35,7 +24,7 @@ height: auto;
   width: 40px;
 }
 
-.main-content {
+.main-contentDG {
   display: flex;
   gap: 1rem;
   padding: 1.5rem;
@@ -44,18 +33,18 @@ height: auto;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: calc(100vh - 180px); 
+  min-height: calc(100vh - 200px); 
 }
 
 
-.partidos-container {
+.partidos-containerDG {
   flex: 1;
   display: flex;
   justify-content: center;
   width: 100%;
 }
 
-.partidos-wrapper {
+.partidos-wrapperDG {
   background-color: #def2d6;
   border-radius: 1.5rem;
   padding: 2rem;
@@ -64,7 +53,7 @@ height: auto;
   position: relative;
 }
 
-.titulo-seccion {
+.titulo-seccionDG {
   text-align: center;
   color: #333;
   font-size: 24px;
@@ -73,7 +62,7 @@ height: auto;
   margin-top: 0;
 }
 
-.partidos-list {
+.partidos-listDG {
   max-height: 520px;
   overflow-y: auto;
   overflow-x: hidden;
@@ -82,25 +71,25 @@ height: auto;
   padding-right: 10px;
 }
 
-.partidos-list::-webkit-scrollbar {
+.partidos-listDG::-webkit-scrollbar {
   width: 6px;
 }
 
-.partidos-list::-webkit-scrollbar-track {
+.partidos-listDG::-webkit-scrollbar-track {
   background: #def2d6;
   border-radius: 10px;
 }
 
-.partidos-list::-webkit-scrollbar-thumb {
+.partidos-listDG::-webkit-scrollbar-thumb {
   background: #87bf7b;
   border-radius: 10px;
 }
 
-.partidos-list::-webkit-scrollbar-thumb:hover {
+.partidos-listDG::-webkit-scrollbar-thumb:hover {
   background: #6da963;
 }
 
-.partido-item {
+.partido-itemDG {
   background-color: #ffdca8;
   border-radius: 25px;
   margin-bottom: 1rem;
@@ -113,77 +102,73 @@ height: auto;
   transition: transform 0.2s ease;
 }
 
-.partido-item:hover {
+.partido-itemDG:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
 }
 
-.partido-item:last-child {
+.partido-itemDG:last-child {
   margin-bottom: 0;
 }
 
-.partido-info {
+.partido-infoDG {
   display: flex;
   align-items: center;
   gap: 25px;
   flex: 1;
 }
 
-.info-jugador {
-  min-width: 120px;
-}
-
-.info-nombre{
+.info-nombreDG{
   font-weight: bold;
   font-size: 16px;
   color: #333;
 }
 
-.info-fecha-hora {
+.info-fecha-horaDG{
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 60px;
 }
 
-.fecha {
+.fechaDG {
   color: #555;
   font-weight: 500;
   font-size: 14px;
 }
 
-.hora {
+.horaDG {
   color: #555;
   font-weight: 500;
   font-size: 14px;
 }
 
-.info-categoria {
+.info-categoriaDG {
   min-width: 90px;
 }
 
-.categoria {
+.categoriaDG {
   color: #555;
   font-weight: 500;
   font-size: 14px;
 }
 
-.info-jugadores {
+.info-jugadoresDG {
   min-width: 50px;
 }
 
-.jugadores {
+.jugadoresDG {
   color: #666;
   font-weight: 500;
   font-size: 14px;
 }
 
-.partido-acciones {
+.partido-accionesDG {
   display: flex;
   gap: 10px;
 }
 
-.btn-determinar {
+.btn-determinarDG {
   background-color: #79b87c;
   color: white;
   font-weight: 600;
@@ -197,12 +182,12 @@ height: auto;
   white-space: nowrap;
 }
 
-.btn-determinar:hover {
+.btn-determinarDG:hover {
   background-color: #6aa86e;
   transform: scale(1.03);
 }
 
-.btn-determinar:active {
+.btn-determinarDG:active {
   transform: scale(0.97);
 }
 
@@ -218,7 +203,7 @@ height: auto;
 
 .loading,
 .error,
-.no-partidos {
+.no-partidosDG {
   text-align: center;
   padding: 2rem;
   color: #666;
@@ -229,7 +214,7 @@ height: auto;
   color: #ff6b6b;
 }
 
-.scroll-indicator {
+.scroll-indicatorDG {
   text-align: center;
   color: #666;
   font-size: 12px;
@@ -237,7 +222,7 @@ height: auto;
   font-style: italic;
 }
 
-.modal-overlay {
+.modal-overlayDG {
   position: fixed;
   top: 0;
   left: 0;
@@ -250,7 +235,7 @@ height: auto;
   z-index: 1000;
 }
 
-.modal-content {
+.modal-contentDG {
   background-color: #fffdf2;
   border-radius: 20px;
   padding: 2rem;
@@ -272,7 +257,7 @@ height: auto;
   }
 }
 
-.modal-close {
+.modal-closeDG {
   position: absolute;
   top: 15px;
   right: 20px;
@@ -291,11 +276,11 @@ height: auto;
   transition: color 0.2s ease;
 }
 
-.modal-close:hover {
+.modal-closeDG:hover {
   color: #000;
 }
 
-.modal-title {
+.modal-titleDG {
   text-align: center;
   font-size: 24px;
   font-weight: bold;
@@ -303,7 +288,7 @@ height: auto;
   margin: 0 0 1.5rem 0;
 }
 
-.modal-buttons {
+.modal-buttons{
   display: flex;
   gap: 1rem;
   margin-bottom: 1.5rem;
@@ -348,11 +333,11 @@ height: auto;
   transform: scale(0.97);
 }
 
-.modal-motivo {
+.modal-motivoDG {
   margin-bottom: 1.5rem;
 }
 
-.motivo-label {
+.motivo-labelDG {
   display: block;
   font-size: 16px;
   font-weight: 500;
@@ -360,7 +345,7 @@ height: auto;
   margin-bottom: 0.5rem;
 }
 
-.motivo-input {
+.motivo-inputDG {
   width: 100%;
   padding: 12px 16px;
   border: 1px solid #ddd;
@@ -370,12 +355,12 @@ height: auto;
   transition: border-color 0.2s ease;
 }
 
-.motivo-input:focus {
+.motivo-inputDG:focus {
   outline: none;
   border-color: #79b87c;
 }
 
-.modal-btn-enviar {
+.modal-btn-enviarDG {
   width: 100%;
   padding: 12px 20px;
   background-color: #4a90e2;
@@ -388,36 +373,36 @@ height: auto;
   transition: all 0.2s ease;
 }
 
-.modal-btn-enviar:hover {
+.modal-btn-enviarDG:hover {
   background-color: #357abd;
   transform: scale(1.02);
 }
 
-.modal-btn-enviar:active {
+.modal-btn-enviarDG:active {
   transform: scale(0.98);
 }
 
 @media (max-width: 640px) {
-  .partido-info {
+  .partido-infoDG {
     flex-wrap: wrap;
     gap: 12px;
   }
   
-  .info-jugador {
+  .info-jugadorDG {
     width: 100%;
   }
   
-  .partido-item {
+  .partido-itemDG {
     flex-direction: column;
     align-items: flex-start;
   }
   
-  .partido-acciones {
+  .partido-accionesDG {
     width: 100%;
     justify-content: flex-end;
   }
 
-  .modal-content {
+  .modal-contentDG {
     padding: 1.5rem;
   }
 
@@ -431,12 +416,12 @@ height: auto;
 }
 
 @media (max-width: 500px) {
-  .btn-determinar {
+  .btn-determinarDG {
     font-size: 12px;
     padding: 5px 8px;
   }
 
-  .modal-title {
+  .modal-titleDG {
     font-size: 20px;
   }
 }
