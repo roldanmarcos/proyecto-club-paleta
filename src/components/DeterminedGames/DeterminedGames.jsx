@@ -176,46 +176,46 @@ export default function DeterminedGames() {
   };
 
   return (
-    <div className="page-container">
-      <div className="logo">
-        <img src={logo} alt="Club Paleta" className="logo-img" />
+    <div className="dpage-container">
+      <div className="logoDg">
+        <img src={logo} alt="Club Paleta" className="logo-dg" />
       </div>
-
-      <div className="main-content">
-        <div className="partidos-container">
-          <div className="partidos-wrapper">
-            <h2 className="titulo-seccion">Partidos Pendientes</h2>
-
-            <div className="partidos-list">
+      
+      <div className="main-contentDG">
+        <div className="partidos-containerDG">
+          <div className="partidos-wrapperDG">
+            <h2 className="titulo-seccionDG">Partidos Pendientes</h2>
+           
+            <div className="partidos-listDG">
               {loading ? (
                 <div className="loading">Cargando partidos...</div>
               ) : error ? (
                 <div className="error">Error: {error}</div>
               ) : partidos.length > 0 ? (
                 partidos.map((partido) => (
-                  <div key={partido.id} className="partido-item">
-                    <div className="partido-info">
-                      <div className="info-nombre">
-                        <span className="nombre-creador">{partido.nombre_creador}</span>
+                  <div key={partido.id} className="partido-itemDG">
+                    <div className="partido-infoDG">
+                      <div className="info-nombreDG">
+                        <span className="nombre-creadorDG">{partido.nombre_creador}</span>
                       </div>
-                      <div className="info-fecha-hora">
-                        <span className="fecha">{partido.fecha}</span>
-                        <span className="hora">{partido.hora}</span>
+                      <div className="info-fecha-horaDG">
+                        <span className="fechaDG">{partido.fecha}</span>
+                        <span className="horaDG">{partido.hora}</span>
                       </div>
-                      <div className="info-categoria">
-                        <span className="categoria">{partido.categoria}</span>
+                      <div className="info-categoriaDG">
+                        <span className="categoriaDG">{partido.categoria}</span>
                       </div>
-                      <div className="info-jugadores">
-                        <span className="jugadores">
+                      <div className="info-jugadoresDG">
+                        <span className="jugadoresDG">
                           {partido.jugadores_confirmados}/{partido.jugadores_total}
                         </span>
                       </div>
                     </div>
-
-                    <div className="partido-acciones">
+                   
+                    <div className="partido-accionesDG">
                       <button
-                        className="btn-determinar"
-                        onClick={() => handleOpenModal(partido)}
+                        className="btn-determinarDG"
+                        onClick={() => handleAceptar(partido)}
                       >
                         Determinar partido
                       </button>
@@ -223,14 +223,14 @@ export default function DeterminedGames() {
                   </div>
                 ))
               ) : (
-                <div className="no-partidos">
+                <div className="no-partidosDG">
                   No hay partidos pendientes a determinar.
                 </div>
               )}
             </div>
 
             {partidos.length > 5 && (
-              <div className="scroll-indicator">
+              <div className="scroll-indicatorDG">
                 Desliza para ver más partidos
               </div>
             )}
@@ -239,14 +239,14 @@ export default function DeterminedGames() {
       </div>
 
       {modalOpen && (
-        <div className="modal-overlay" onClick={handleCloseModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={handleCloseModal}>
+        <div className="modal-overlayDG" onClick={handleCloseModal}>
+          <div className="modal-contentDG" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-closeDG" onClick={handleCloseModal}>
               ×
             </button>
-
-            <h3 className="modal-title">Determinar partido</h3>
-
+            
+            <h3 className="modal-titleDG">Determinar partido</h3>
+            
             <div className="modal-buttons">
               <button className="modal-btn modal-btn-aceptar" onClick={handleAceptar}>
                 Aceptar
@@ -256,18 +256,18 @@ export default function DeterminedGames() {
               </button>
             </div>
 
-            <div className="modal-motivo">
-              <label className="motivo-label">Motivo:</label>
-              <input
-                type="text"
-                className="motivo-input"
+            <div className="modal-motivoDG">
+              <label className="motivo-labelDG">Motivo:</label>
+              <input 
+                type="text" 
+                className="motivo-inputDG" 
                 placeholder="Escribir el motivo"
                 value={motivo}
                 onChange={(e) => setMotivo(e.target.value)}
               />
             </div>
 
-            <button className="modal-btn-enviar" onClick={() => { /* opcional: podrías disparar Aceptar o Rechazar acá */ }}>
+            <button className="modal-btn-enviarDG">
               Enviar
             </button>
           </div>

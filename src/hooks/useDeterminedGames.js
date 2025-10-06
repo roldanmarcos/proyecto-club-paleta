@@ -12,10 +12,15 @@ export function useDeterminedGames() {
         setLoading(true);
         setError(null);
 
-        const { data: { user }, error: userError } = await supabase.auth.getUser();
+        
+        const {
+          data: { user },
+          error: userError,
+        } = await supabase.auth.getUser();
         if (userError) throw userError;
         if (!user) throw new Error("Usuario no logueado");
 
+        
         const { data: canchero, error: cancheroError } = await supabase
           .from("cancheros")
           .select("id, nombre_cancha")
@@ -23,7 +28,7 @@ export function useDeterminedGames() {
           .single();
         if (cancheroError) throw cancheroError;
 
-        // 1️⃣ Traer partidos
+        
         const { data: partidosData, error: partidosError } = await supabase
           .from("partidos")
           .select(`
@@ -33,39 +38,61 @@ export function useDeterminedGames() {
             categoria,
             estado,
             cantidad_max,
-            jugadores,
             jugador_id
           `)
           .eq("cancha_id", canchero.id);
+
         if (partidosError) throw partidosError;
 
-        // 2️⃣ Traer los nombres y apellidos de los creadores
-        const idsCreadores = [...new Set((partidosData || []).map(p => p.jugador_id))];
+        
+        const idsCreadores = [
+          ...new Set((partidosData || []).map((p) => p.jugador_id)),
+        ];
+
         const { data: jugadoresData } = await supabase
           .from("jugadores")
           .select("id, nombre, apellido")
           .in("id", idsCreadores);
 
         const jugadoresMap = Object.fromEntries(
-          (jugadoresData || []).map(j => [j.id, `${j.nombre} ${j.apellido}`])
+          (jugadoresData || []).map((j) => [j.id, `${j.nombre} ${j.apellido}`])
         );
 
-        // 3️⃣ Mapear datos para la vista
-               const partidosConDatos = (partidosData || []).map(p => ({
-          id: p.id,
-          fecha: p.fecha
-            ? new Date(p.fecha).toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" })
-            : "",
-          hora: p.hora ? p.hora.slice(0, 5) : "",
-          categoria: p.categoria,
-          jugadores_confirmados: Array.isArray(p.jugadores) ? p.jugadores.length : 0,
-          jugadores_total: p.cantidad_max,
-          nombre_creador: jugadoresMap[p.jugador_id] || "Desconocido"
-}));
+      
+        const idsPartidos = (partidosData || []).map((p) => p.id);
+        const { data: inscripcionesData, error: inscripcionesError } =
+          await supabase
+            .from("inscripciones")
+            .select("partido_id")
+            .in("partido_id", idsPartidos)
+            .eq("estado", "confirmado");
 
+        if (inscripcionesError) throw inscripcionesError;
+
+       
+        const jugadoresPorPartido = inscripcionesData.reduce((acc, insc) => {
+          acc[insc.partido_id] = (acc[insc.partido_id] || 0) + 1;
+          return acc;
+        }, {});
+
+        
+        const partidosConDatos = (partidosData || []).map((p) => {
+          const [year, month, day] = (p.fecha || "").split("-");
+
+          return {
+            id: p.id,
+            fecha: p.fecha ? `${day}/${month}` : "",
+            hora: p.hora ? p.hora.slice(0, 5) : "",
+            categoria: p.categoria,
+            jugadores_confirmados: jugadoresPorPartido[p.id] || 0,
+            jugadores_total: p.cantidad_max,
+            nombre_creador: jugadoresMap[p.jugador_id] || "Desconocido",
+          };
+        });
 
         setPartidos(partidosConDatos);
       } catch (err) {
+        console.error("Error en useDeterminedGames:", err);
         setError(err.message);
       } finally {
         setLoading(false);
