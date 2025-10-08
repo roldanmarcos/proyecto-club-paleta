@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { useDeterminedGames } from '../../hooks/useDeterminedGames';
 import './DeterminedGames.css';
@@ -9,6 +9,7 @@ export default function DeterminedGames() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPartido, setSelectedPartido] = useState(null);
   const [motivo, setMotivo] = useState('');
+
 
   const handleOpenModal = (partido) => {
     setSelectedPartido(partido);
@@ -34,9 +35,7 @@ export default function DeterminedGames() {
     }
   };
 
-  const canchaDisplay = (p) => p?.cancha || p?.nombre_cancha || 'la cancha asignada';
-
- const handleAceptar = async () => {
+  const handleAceptar = async () => {
   if (!selectedPartido?.id) return;
 
   try {
@@ -65,9 +64,6 @@ export default function DeterminedGames() {
       return;
     }
 
-    const fechaTxt = toDDMMYY(partidoData.fecha);
-    const horaTxt = partidoData.hora;
-    const canchaTxt = partidoData.nombre_cancha || 'la cancha asignada';
 
     // 3) Obtener jugadores confirmados de la tabla inscripciones
     const { data: inscriptos, error: inscError } = await supabase
@@ -125,10 +121,6 @@ export default function DeterminedGames() {
       alert('No se pudo obtener información del partido.');
       return;
     }
-
-    const fechaTxt = toDDMMYY(partidoData.fecha);
-    const horaTxt = partidoData.hora;
-    const canchaTxt = partidoData.nombre_cancha || 'la cancha asignada';
 
     // 3) Obtener jugadores de la tabla inscripciones
     const { data: inscriptos, error: inscError } = await supabase

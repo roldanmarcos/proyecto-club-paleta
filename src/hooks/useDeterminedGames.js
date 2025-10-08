@@ -51,7 +51,8 @@ export function useDeterminedGames() {
             cantidad_max,
             jugador_id
           `)
-          .eq("cancha_id", canchero.id);
+          .eq("cancha_id", canchero.id)
+          .is("determinacion", null); // partidos por determinar;
 
         if (partidosError) throw partidosError;
         console.log("Partidos encontrados:", partidosData);
