@@ -1,0 +1,75 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.scores-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 25px;
+}
+.team-score {
+  display: flex;
+  flex-direction: column;
+}
+.team-score label {
+  font-size: 0.9em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #555;
+}
+.score-input {
+  width: 80px;
+  height: 80px;
+  font-size: 3em;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+.separator {
+  width: 2px;
+  height: 70px;
+  background-color: #e0e0e0;
+}
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+.btn-guardar, .btn-cancelar {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-guardar {
+  background-color: #84a98c; /* Verde */
+  color: white;
+}
+.btn-cancelar {
+  background-color: #e67c73; /* Rojo */
+  color: white;
+}
