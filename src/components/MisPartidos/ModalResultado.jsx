@@ -6,7 +6,6 @@ const ModalResultado = ({ partido, onClose, onSaved }) => {
   const [score1, setScore1] = useState('');
   const [score2, setScore2] = useState('');
   
-  // <-- Inspirado en tu manejo de estados de envío
   const [isSaving, setIsSaving] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
   const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -34,7 +33,6 @@ const ModalResultado = ({ partido, onClose, onSaved }) => {
       setSubmitMessage("Resultado cargado correctamente.");
       setSubmitSuccess(true);
       
-      // Llamamos a la función del padre después de un delay para que el usuario vea el mensaje
       setTimeout(() => {
         onSaved();
       }, 1500);
@@ -43,8 +41,6 @@ const ModalResultado = ({ partido, onClose, onSaved }) => {
       setSubmitMessage('No se pudo guardar el resultado. Inténtalo nuevamente.');
       setSubmitSuccess(false);
     } finally {
-      // Dejamos que el usuario vea el mensaje, no reseteamos isSaving inmediatamente
-      // a menos que queramos permitir reintentos.
       if (!submitSuccess) {
         setIsSaving(false);
       }
@@ -80,7 +76,6 @@ const ModalResultado = ({ partido, onClose, onSaved }) => {
             </div>
         </div>
 
-        {/* <-- Inspirado en tu manejo de mensajes de feedback */}
         {submitMessage && (
           <div className={`submit-message ${submitSuccess ? 'success' : 'error'}`}>
             <span>{submitMessage}</span>

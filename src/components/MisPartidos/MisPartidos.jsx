@@ -1,15 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { supabase } from "../../lib/supabaseClient";
+import { useNavigate } from 'react-router-dom'
 import ModalResultado from './ModalResultado';
-import './MisPartidos.css'; // Reutilizamos el CSS anterior
+import './MisPartidos.css';
 
-// --- Sugerencia de Hooks (siguiendo tu patrón) ---
-// Podrías crear un archivo /hooks/usePartidos.js que contenga:
-// export const getPartidosPendientes = async (cancheroId) => { ... }
-// export const updateResultadoPartido = async (partidoId, resultados) => { ... }
-// ----------------------------------------------------
 
 const MisPartidos = () => {
+  const navigate = useNavigate();
   const [partidos, setPartidos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -25,7 +22,6 @@ const MisPartidos = () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Usuario no autenticado");
 
-      // Asumo una tabla 'cancheros' que relaciona user.id con cancha_id
       const { data: cancheroData, error: cancheroError } = await supabase
         .from("cancheros")
         .select('id')
@@ -66,8 +62,6 @@ const MisPartidos = () => {
   };
 
   const onResultadoGuardado = () => {
-    // Cerramos el modal y recargamos la lista para que se actualice.
-    // Opcionalmente, podrías solo quitar el partido del estado localmente como antes.
     handleCloseModal();
     fetchPartidos(); 
   };
@@ -76,12 +70,22 @@ const MisPartidos = () => {
   
   return (
     <div className="mis-partidos-container">
-      <h1>Mis Partidos Pendientes</h1>
+      <h1>Mis partidos</h1>
 
       {error && <div className="error-message main-error">{error}</div>}
       
-      {!loading && partidos.length === 0 && !error &&(
-        <p>No tenés partidos finalizados pendientes de resultado.</p>
+      {!loading && partidos.length === 0 && !error && (
+        <div className="empty-state-container">
+          <div className="empty-state-icon">
+            <i className="ph-fill ph-trophy"></i>
+          </div>
+          <h2>¡Estás al día!</h2>
+          <p>No tenés partidos pendientes para cargar un resultado.</p>
+          <button className="btn-cta"
+             onClick={() => navigate('/home-canchero')}>
+            Volver al Inicio
+          </button>
+        </div>
       )}
 
       <div className="lista-partidos">
@@ -90,7 +94,7 @@ const MisPartidos = () => {
             <div className="partido-info">
               <p><strong>Cancha:</strong> {partido.nombre_cancha}</p>
               <p><strong>Fecha:</strong> {new Date(partido.fecha).toLocaleDateString()}</p>
-              <p><strong>Hora:</strong> {partido.hora}</p>
+              <p><strong>Hora:</strong> {partido.hora.substring(0, 5)}</p>
             </div>
             <button
               className="btn-ingresar-resultado"
