@@ -126,6 +126,40 @@
   transform: translateY(0);
 }
 
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 16px 24px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease-out;
+  z-index: 1000;
+}
+
+.toast-success {
+  background-color: #7cb342;
+}
+
+.toast-error {
+  background-color: #d84646;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .jugador-card {
@@ -146,5 +180,11 @@
   .btn-confirmar,
   .btn-ajustar {
     flex: 1;
+  }
+
+  .toast {
+    right: 20px;
+    left: 20px;
+    bottom: 20px;
   }
 }

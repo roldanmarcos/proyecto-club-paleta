@@ -9,6 +9,14 @@ const CategoriesToValidate = () => {
   const [jugadores, setJugadores] = useState([]);
   const [loading, setLoading] = useState(true);
   const [cancheroData, setCancheroData] = useState(null);
+  const [toast, setToast] = useState({ show: false, message: "", type: "" });
+
+  const showToast = (message, type = "success") => {
+    setToast({ show: true, message, type });
+    setTimeout(() => {
+      setToast({ show: false, message: "", type: "" });
+    }, 3000);
+  };
 
   useEffect(() => {
     fetchCancheroData();
@@ -71,10 +79,10 @@ const CategoriesToValidate = () => {
 
       // Actualizar la lista
       setJugadores(jugadores.filter((j) => j.id !== jugadorId));
-      alert("Categoría confirmada exitosamente");
+      showToast("Categoría confirmada exitosamente", "success");
     } catch (error) {
       console.error("Error confirmando categoría:", error);
-      alert("Error al confirmar la categoría");
+      showToast("Error al confirmar la categoría", "error");
     }
   };
 
@@ -142,6 +150,10 @@ const CategoriesToValidate = () => {
           </div>
         )}
       </div>
+
+      {toast.show && (
+        <div className={`toast toast-${toast.type}`}>{toast.message}</div>
+      )}
     </div>
   );
 };
