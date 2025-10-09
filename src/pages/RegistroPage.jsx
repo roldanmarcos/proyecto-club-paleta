@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
 	AlertCircleIcon,
 	CheckCircleIcon,
@@ -11,6 +11,7 @@ import { useRegisterCanchero } from "../hooks/useRegisterCanchero";
 import { useRegisterJugador } from "../hooks/useRegisterJugador";
 import "../styles/RegistroPage.css";
 import { useNavigate } from "react-router-dom";
+import { supabase } from '../lib/supabaseClient';
 
 const RegistroPage = () => {
 	const [tipoUsuario, setTipoUsuario] = useState("");
@@ -32,6 +33,9 @@ const RegistroPage = () => {
 	const [mensaje, setMensaje] = useState("");
 	const [tipoMensaje, setTipoMensaje] = useState(""); // 'success' o 'error'
 	const navigate = useNavigate();
+	const [canchasDisponibles, setCanchasDisponibles] = useState([]);
+  	const [loading, setLoading] = useState(true);
+
 
 	// Hook para registro de canchero
 	const {
@@ -49,13 +53,31 @@ const RegistroPage = () => {
 		success: successJugador,
 	} = useRegisterJugador();
 
-	// Datos simulados
-	const canchasDisponibles = [
-		"Cancha El Crack",
-		"Futbol 5 Los Amigos",
-		"La Bombonera Chica",
-		"Potrero FC",
-	];
+ useEffect(() => {
+    fetchCanchas();
+  }, []);
+
+  const fetchCanchas = async () => {
+    try {
+      setLoading(true);
+
+      const { data, error } = await supabase
+        .from('cancheros')
+        .select('nombre_cancha')
+        .order('nombre_cancha', { ascending: true });
+
+      if (error) throw error;
+      
+      // Extraer solo los nombres de las canchas en un array
+      const nombres = data.map(cancha => cancha.nombre_cancha);
+      setCanchasDisponibles(nombres);
+    } catch (error) {
+      console.error('Error fetching canchas:', error);
+      setCanchasDisponibles([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
 	const emailsExistentes = [
 		"juan@email.com",

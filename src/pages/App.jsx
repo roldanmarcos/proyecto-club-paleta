@@ -5,6 +5,7 @@ import HomeUsuario from '../components/HomeUsuario/HomeUsuario';
 import HomeCanchero from '../components/HomeCanchero/HomeCanchero';
 import RegistroPage from "./RegistroPage";
 import DeterminedGames from '../components/DeterminedGames/DeterminedGames';
+import CategoriesToValidate from "../components/CategoriesToValidate/CategoriesToValidate";
 
 function App() {
   return (
@@ -22,8 +23,10 @@ function App() {
         {/* Home de Canchero */}
         <Route path="/home-canchero" element={<HomeCanchero />} />
 
-         <Route path="/determined-games" element={<DeterminedGames />} />
-         
+        <Route path="/determined-games" element={<DeterminedGames />} />
+
+        <Route path="/categories-to-validate" element={<CategoriesToValidate />} />
+        
       </Routes>
     </Router>
   );
