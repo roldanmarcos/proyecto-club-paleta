@@ -10,6 +10,15 @@ const CategoriesToValidate = () => {
   const [loading, setLoading] = useState(true);
   const [cancheroData, setCancheroData] = useState(null);
   const [toast, setToast] = useState({ show: false, message: "", type: "" });
+  const [showModal, setShowModal] = useState(false);
+  const [selectedJugador, setSelectedJugador] = useState(null);
+  const [nuevaCategoria, setNuevaCategoria] = useState("");
+    const categorias = [
+        "Primera A",
+        "Primera B",
+        "Segunda",
+        "Tercera"];
+    
 
   const showToast = (message, type = "success") => {
     setToast({ show: true, message, type });
@@ -87,8 +96,58 @@ const CategoriesToValidate = () => {
   };
 
   const handleAjustar = (jugador) => {
-    // Aquí puedes navegar a una página de ajuste o mostrar un modal
-    navigate(`/ajustar-categoria/${jugador.id}`, { state: { jugador } });
+    setSelectedJugador(jugador);
+    setNuevaCategoria("");
+    setShowModal(true);
+  };
+
+  const handleCerrarModal = () => {
+    setShowModal(false);
+    setSelectedJugador(null);
+    setNuevaCategoria("");
+  };
+
+  const handleEnviarAjuste = async () => {
+    if (!nuevaCategoria) {
+      showToast("Por favor selecciona una categoría", "error");
+      return;
+    }
+
+    try {
+      // Actualizar la categoría y marcar como validada
+      const { error: updateError } = await supabase
+        .from("jugadores")
+        .update({
+          categoria: nuevaCategoria,
+          categoria_validada: true,
+        })
+        .eq("id", selectedJugador.id);
+
+      if (updateError) throw updateError;
+
+      // Crear notificación para el jugador
+      const { error: notifError } = await supabase
+        .from("notificaciones")
+        .insert({
+          user_id: selectedJugador.user_id,
+          mensaje: `Tu categoría fue ajustada a ${nuevaCategoria} por el canchero.`,
+          leida: false,
+          fecha_creacion: new Date().toISOString(),
+        });
+
+      if (notifError) console.error("Error creando notificación:", notifError);
+
+      // Actualizar la lista
+      setJugadores(jugadores.filter((j) => j.id !== selectedJugador.id));
+      showToast(
+        `Categoría ajustada a ${nuevaCategoria} exitosamente`,
+        "success"
+      );
+      handleCerrarModal();
+    } catch (error) {
+      console.error("Error ajustando categoría:", error);
+      showToast("Error al ajustar la categoría", "error");
+    }
   };
 
   const formatDate = (dateString) => {
@@ -153,6 +212,56 @@ const CategoriesToValidate = () => {
 
       {toast.show && (
         <div className={`toast toast-${toast.type}`}>{toast.message}</div>
+      )}
+
+      {showModal && (
+        <div className="modal-overlay" onClick={handleCerrarModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h3 className="modal-title">Ajustar categoría</h3>
+
+            <div className="modal-jugador-info">
+              <p>
+                <strong>
+                  {selectedJugador?.nombre} {selectedJugador?.apellido}
+                </strong>
+              </p>
+              <p>
+                Categoría actual:{" "}
+                <span className="categoria-actual">
+                  {selectedJugador?.categoria}
+                </span>
+              </p>
+            </div>
+
+            <div className="modal-field">
+              <label className="modal-label">Nueva categoría</label>
+              <select
+                value={nuevaCategoria}
+                onChange={(e) => setNuevaCategoria(e.target.value)}
+                className="modal-select"
+              >
+                <option value="">Seleccionar categoría</option>
+                {categorias.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="modal-actions">
+              <button
+                className="btn-modal-cancelar"
+                onClick={handleCerrarModal}
+              >
+                Cancelar
+              </button>
+              <button className="btn-modal-enviar" onClick={handleEnviarAjuste}>
+                Enviar
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
