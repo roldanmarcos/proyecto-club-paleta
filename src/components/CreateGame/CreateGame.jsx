@@ -1,21 +1,21 @@
 // components/CreateGame/CreateGame.jsx
-import { useState, useEffect } from 'react';
-import './CreateGame.css';
-import { getCanchas } from '../../hooks/getCanchas';
-import { createGame } from'../../hooks/createGame';
+import { useState, useEffect } from "react";
+import "./CreateGame.css";
+import { getCanchas } from "../../hooks/getCanchas";
+import { createGame } from"../../hooks/createGame";
 
-const POS_4 = ['Saguero 1', 'Delantero 1', 'Saguero 2', 'Delantero 2'];
-const POS_5 = [...POS_4, 'Medio'];
+const POS_4 = ["Saguero 1", "Delantero 1", "Saguero 2", "Delantero 2"];
+const POS_5 = [...POS_4, "Medio"];
 
 const CreateGame = ({ onClose, onCreated }) => {
   const [canchas, setCanchas] = useState([]);
   const [formData, setFormData] = useState({
-    fecha: '',
-    hora: '',
-    cancha: '',
-    categoria: '',
-    cantidad: '',
-    posicion: '',     
+    fecha: "",
+    hora: "",
+    cancha: "",
+    categoria: "",
+    cantidad: "",
+    posicion: "",     
   });
 
   useEffect(() => {
@@ -27,13 +27,13 @@ const CreateGame = ({ onClose, onCreated }) => {
   }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState('');
+  const [submitMessage, setSubmitMessage] = useState("");
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
   const generarHoras = () => {
     const horas = [];
     for (let i = 8; i <= 23; i++) {
-      const hora = i.toString().padStart(2, '0');
+      const hora = i.toString().padStart(2, "0");
       horas.push(`${hora}:00`);
       if (i < 23) horas.push(`${hora}:30`);
     }
@@ -42,20 +42,20 @@ const CreateGame = ({ onClose, onCreated }) => {
   const horasDisponibles = generarHoras();
 
   // Posiciones disponibles según cantidad
-  const posicionesDisponibles = formData.cantidad === '5' ? POS_5
-                              : formData.cantidad === '4' ? POS_4
-                              : [];
+  const posicionesDisponibles = formData.cantidad === "5" ? POS_5
+    : formData.cantidad === "4" ? POS_4
+      : [];
 
   const handleInputChange = (field, value) => {
     setFormData(prev => {
       // si cambia cantidad y la posicion elegida ya no es válida, la reseteamos
-      if (field === 'cantidad') {
-        const nextPosiciones = value === '5' ? POS_5 : (value === '4' ? POS_4 : []);
+      if (field === "cantidad") {
+        const nextPosiciones = value === "5" ? POS_5 : (value === "4" ? POS_4 : []);
         const posicionValida = nextPosiciones.includes(prev.posicion);
         return {
           ...prev,
           cantidad: value,
-          posicion: posicionValida ? prev.posicion : '' // reset si no es válida
+          posicion: posicionValida ? prev.posicion : "" // reset si no es válida
         };
       }
       return { ...prev, [field]: value };
@@ -64,14 +64,14 @@ const CreateGame = ({ onClose, onCreated }) => {
 
   const validateForm = () => {
     if (!formData.fecha || !formData.hora || !formData.cancha || !formData.categoria || !formData.cantidad || !formData.posicion) {
-      setSubmitMessage('Por favor completar todos los campos obligatorios para crear el partido.');
+      setSubmitMessage("Por favor completar todos los campos obligatorios para crear el partido.");
       setSubmitSuccess(false);
       return false;
     }
 
     // coherencia posicion-cantidad (evita "medio" con 4)
-    if (formData.cantidad === '4' && formData.posicion === 'medio') {
-      setSubmitMessage('La posición "medio" solo está disponible para partidos de 5 jugadores.');
+    if (formData.cantidad === "4" && formData.posicion === "medio") {
+      setSubmitMessage("La posición \"medio\" solo está disponible para partidos de 5 jugadores.");
       setSubmitSuccess(false);
       return false;
     }
@@ -80,21 +80,21 @@ const CreateGame = ({ onClose, onCreated }) => {
     const ahora = new Date();
     const unaHoraMasTarde = new Date(ahora.getTime() + 60 * 60 * 1000);
     if (fechaHoraSeleccionada <= unaHoraMasTarde) {
-      setSubmitMessage('La fecha y hora del partido deben ser futuras.');
+      setSubmitMessage("La fecha y hora del partido deben ser futuras.");
       setSubmitSuccess(false);
       return false;
     }
 
     const canchaValida = canchas.some(c => c.id.toString() === formData.cancha);
     if (!canchaValida) {
-      setSubmitMessage('La cancha seleccionada no está disponible.');
+      setSubmitMessage("La cancha seleccionada no está disponible.");
       setSubmitSuccess(false);
       return false;
     }
 
     // posicion válida respecto de la cantidad seleccionada
     if (!posicionesDisponibles.includes(formData.posicion)) {
-      setSubmitMessage('La posición elegida no es válida para la cantidad seleccionada.');
+      setSubmitMessage("La posición elegida no es válida para la cantidad seleccionada.");
       setSubmitSuccess(false);
       return false;
     }
@@ -103,7 +103,7 @@ const CreateGame = ({ onClose, onCreated }) => {
   };
 
   const handleSubmit = async () => {
-    setSubmitMessage('');
+    setSubmitMessage("");
     if (!validateForm()) return;
 
     setIsSubmitting(true);
@@ -127,21 +127,21 @@ const CreateGame = ({ onClose, onCreated }) => {
 
       setTimeout(() => {
         setFormData({
-          fecha: '',
-          hora: '',
-          cancha: '',
-          categoria: '',
-          cantidad: '',
-          posicion: '',    // reset
+          fecha: "",
+          hora: "",
+          cancha: "",
+          categoria: "",
+          cantidad: "",
+          posicion: "",    // reset
         });
         onClose();
       }, 2000);
 
     } catch (error) {
       // Si llega a fallar por UNIQUE (posición ya ocupada), avisamos prolijo:
-      const msg = (error?.message || '').toLowerCase().includes('duplicate key')
-        ? 'La posición elegida ya fue tomada. Elegí otra posición.'
-        : 'Ocurrió un error al crear el partido. Intente nuevamente.';
+      const msg = (error?.message || "").toLowerCase().includes("duplicate key")
+        ? "La posición elegida ya fue tomada. Elegí otra posición."
+        : "Ocurrió un error al crear el partido. Intente nuevamente.";
       setSubmitMessage(msg);
       setSubmitSuccess(false);
     } finally {
@@ -151,7 +151,7 @@ const CreateGame = ({ onClose, onCreated }) => {
 
   const formatFechaMinima = () => {
     const hoy = new Date();
-    return hoy.toISOString().split('T')[0];
+    return hoy.toISOString().split("T")[0];
   };
 
   return (
@@ -169,7 +169,7 @@ const CreateGame = ({ onClose, onCreated }) => {
             type="date"
             value={formData.fecha}
             min={formatFechaMinima()}
-            onChange={(e) => handleInputChange('fecha', e.target.value)}
+            onChange={(e) => handleInputChange("fecha", e.target.value)}
             className="form-input"
           />
         </div>
@@ -179,7 +179,7 @@ const CreateGame = ({ onClose, onCreated }) => {
           <label className="form-label">Hora *</label>
           <select
             value={formData.hora}
-            onChange={(e) => handleInputChange('hora', e.target.value)}
+            onChange={(e) => handleInputChange("hora", e.target.value)}
             className="form-select"
           >
             <option value="">Seleccionar hora</option>
@@ -194,7 +194,7 @@ const CreateGame = ({ onClose, onCreated }) => {
           <label className="form-label">Cancha *</label>
           <select
             value={formData.cancha}
-            onChange={(e) => handleInputChange('cancha', e.target.value)}
+            onChange={(e) => handleInputChange("cancha", e.target.value)}
             className="form-select"
           >
             <option value="">Seleccionar cancha</option>
@@ -211,7 +211,7 @@ const CreateGame = ({ onClose, onCreated }) => {
           <label className="form-label">Categoría *</label>
           <select
             value={formData.categoria}
-            onChange={(e) => handleInputChange('categoria', e.target.value)}
+            onChange={(e) => handleInputChange("categoria", e.target.value)}
             className="form-select"
           >
             <option value="">Seleccionar categoría</option>
@@ -227,7 +227,7 @@ const CreateGame = ({ onClose, onCreated }) => {
           <label className="form-label">Cantidad de Jugadores *</label>
           <select
             value={formData.cantidad}
-            onChange={(e) => handleInputChange('cantidad', e.target.value)}
+            onChange={(e) => handleInputChange("cantidad", e.target.value)}
             className="form-select"
           >
             <option value="">Seleccionar cantidad</option>
@@ -241,7 +241,7 @@ const CreateGame = ({ onClose, onCreated }) => {
           <label className="form-label">Posición a jugar *</label>
           <select
             value={formData.posicion}
-            onChange={(e) => handleInputChange('posicion', e.target.value)}
+            onChange={(e) => handleInputChange("posicion", e.target.value)}
             className="form-select"
             disabled={!formData.cantidad}   // hasta que elija 4 o 5
           >
@@ -254,8 +254,8 @@ const CreateGame = ({ onClose, onCreated }) => {
 
         {/* Mensaje */}
         {submitMessage && (
-          <div className={`submit-message ${submitSuccess ? 'success' : 'error'}`}>
-            <span className="icon">{submitSuccess ? '✅' : '❌'}</span>
+          <div className={`submit-message ${submitSuccess ? "success" : "error"}`}>
+            <span className="icon">{submitSuccess ? "✅" : "❌"}</span>
             <span>{submitMessage}</span>
           </div>
         )}
@@ -265,9 +265,9 @@ const CreateGame = ({ onClose, onCreated }) => {
           type="button"
           onClick={handleSubmit}
           disabled={isSubmitting}
-          className={`submit-button ${isSubmitting ? 'loading' : ''}`}
+          className={`submit-button ${isSubmitting ? "loading" : ""}`}
         >
-          {isSubmitting ? 'Creando partido...' : 'Crear partido'}
+          {isSubmitting ? "Creando partido..." : "Crear partido"}
         </button>
       </div>
 

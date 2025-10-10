@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { supabase } from '../../lib/supabaseClient';
-import { useDeterminedGames } from '../../hooks/useDeterminedGames';
-import './DeterminedGames.css';
-import logo from '../../assets/clubpaleta.png';
+import React, {useState } from "react";
+import { supabase } from "../../lib/supabaseClient";
+import { useDeterminedGames } from "../../hooks/useDeterminedGames";
+import "./DeterminedGames.css";
+import logo from "../../assets/clubpaleta.png";
 
 export default function DeterminedGames() {
   const { partidos, loading, error, setPartidos } = useDeterminedGames();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPartido, setSelectedPartido] = useState(null);
-  const [motivo, setMotivo] = useState('');
+  const [motivo, setMotivo] = useState("");
 
 
   const handleOpenModal = (partido) => {
@@ -19,132 +19,119 @@ export default function DeterminedGames() {
   const handleCloseModal = () => {
     setModalOpen(false);
     setSelectedPartido(null);
-    setMotivo('');
-  };
-
-  // Helpers
-  const toDDMMYY = (rawDate) => {
-    try {
-      const d = new Date(rawDate);
-      const dd = String(d.getDate()).padStart(2, '0');
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const yy = String(d.getFullYear()).slice(-2);
-      return `${dd}/${mm}/${yy}`;
-    } catch {
-      return rawDate;
-    }
+    setMotivo("");
   };
 
   const handleAceptar = async () => {
-  if (!selectedPartido?.id) return;
+    if (!selectedPartido?.id) return;
 
-  try {
+    try {
     // 1) Actualizar el partido con cancha_validacion = 'confirmado'
-    const { error: updateError } = await supabase
-      .from('partidos')
-      .update({ determinacion: 'confirmado' })
-      .eq('id', selectedPartido.id);
+      const { error: updateError } = await supabase
+        .from("partidos")
+        .update({ determinacion: "confirmado" })
+        .eq("id", selectedPartido.id);
 
-    if (updateError) {
-      console.error(updateError);
-      alert('No se pudo confirmar el partido.');
-      return;
-    }
+      if (updateError) {
+        console.error(updateError);
+        alert("No se pudo confirmar el partido.");
+        return;
+      }
 
-    // 2) Obtener datos del partido para notificación
-    const { data: partidoData, error: partidoError } = await supabase
-      .from('partidos')
-      .select('fecha, hora, nombre_cancha')
-      .eq('id', selectedPartido.id)
-      .maybeSingle();
+      // 2) Obtener datos del partido para notificación
+      const { data: partidoData, error: partidoError } = await supabase
+        .from("partidos")
+        .select("fecha, hora, nombre_cancha")
+        .eq("id", selectedPartido.id)
+        .maybeSingle();
 
-    if (partidoError || !partidoData) {
-      console.error(partidoError);
-      alert('No se pudo obtener información del partido.');
-      return;
-    }
+      if (partidoError || !partidoData) {
+        console.error(partidoError);
+        alert("No se pudo obtener información del partido.");
+        return;
+      }
 
 
-    // 3) Obtener jugadores confirmados de la tabla inscripciones
-    const { data: inscriptos, error: inscError } = await supabase
-      .from('inscripciones')
-      .select('jugador_id')
-      .eq('partido_id', selectedPartido.id)
-      .eq('estado', 'confirmado');
+      // 3) Obtener jugadores confirmados de la tabla inscripciones
+      const { data: inscriptos, error: inscError } = await supabase
+        .from("inscripciones")
+        .select("jugador_id")
+        .eq("partido_id", selectedPartido.id)
+        .eq("estado", "confirmado");
 
-    if (inscError) {
-      console.error(inscError);
-      return;
-    }
+      if (inscError) {
+        console.error(inscError);
+        return;
+      }
 
-    if (!inscriptos || inscriptos.length === 0) return;
+      if (!inscriptos || inscriptos.length === 0) return;
 
   
 
-    // 5) Actualizar UI
-    setPartidos((prev) => prev.filter((p) => p.id !== selectedPartido.id));
-    handleCloseModal();
+      // 5) Actualizar UI
+      setPartidos((prev) => prev.filter((p) => p.id !== selectedPartido.id));
+      handleCloseModal();
 
-  } catch (e) {
-    console.error(e);
-    alert('Ocurrió un error al confirmar el partido.');
-  }
-};
+    } catch (e) {
+      console.error(e);
+      alert("Ocurrió un error al confirmar el partido.");
+    }
+  };
 
   const handleRechazar = async () => {
-  if (!selectedPartido?.id) return;
+    if (!selectedPartido?.id) return;
 
 
 
-  try {
+    try {
     // 1) Actualizar el partido con cancha_validacion = 'rechazado'
-    const { error: updateError } = await supabase
-      .from('partidos')
-      .update({ determinacion: 'rechazado' })
-      .eq('id', selectedPartido.id);
+      const { error: updateError } = await supabase
+        .from("partidos")
+        .update({ determinacion: "rechazado" })
+        .eq("id", selectedPartido.id);
 
-    if (updateError) {
-      console.error(updateError);
-      alert('No se pudo rechazar el partido.');
-      return;
+      if (updateError) {
+        console.error(updateError);
+        alert("No se pudo rechazar el partido.");
+        return;
+      }
+
+      // 2) Obtener datos del partido para notificación
+      const { data: partidoData, error: partidoError } = await supabase
+        .from("partidos")
+        .select("fecha, hora, nombre_cancha")
+        .eq("id", selectedPartido.id)
+        .maybeSingle();
+
+      if (partidoError || !partidoData) {
+        console.error(partidoError);
+        alert("No se pudo obtener información del partido.");
+        return;
+      }
+
+      // 3) Obtener jugadores de la tabla inscripciones
+      const { data: inscriptos, error: inscError } = await supabase
+        .from("inscripciones")
+        .select("jugador_id")
+        .eq("partido_id", selectedPartido.id);
+
+      if (inscError) {
+        console.error(inscError);
+        return;
+      }
+
+      if (!inscriptos || inscriptos.length === 0) return;
+
+
+      // 5) Actualizar UI
+      setPartidos((prev) => prev.filter((p) => p.id !== selectedPartido.id));
+      handleCloseModal();
+
+    } catch (e) {
+      console.error(e);
+      alert("Ocurrió un error al rechazar el partido.");
     }
-
-    // 2) Obtener datos del partido para notificación
-    const { data: partidoData, error: partidoError } = await supabase
-      .from('partidos')
-      .select('fecha, hora, nombre_cancha')
-      .eq('id', selectedPartido.id)
-      .maybeSingle();
-
-    if (partidoError || !partidoData) {
-      console.error(partidoError);
-      alert('No se pudo obtener información del partido.');
-      return;
-    }
-
-    // 3) Obtener jugadores de la tabla inscripciones
-    const { data: inscriptos, error: inscError } = await supabase
-      .from('inscripciones')
-      .select('jugador_id')
-      .eq('partido_id', selectedPartido.id);
-
-    if (inscError) {
-      console.error(inscError);
-      return;
-    }
-
-    if (!inscriptos || inscriptos.length === 0) return;
-
-
-    // 5) Actualizar UI
-    setPartidos((prev) => prev.filter((p) => p.id !== selectedPartido.id));
-    handleCloseModal();
-
-  } catch (e) {
-    console.error(e);
-    alert('Ocurrió un error al rechazar el partido.');
-  }
-};
+  };
 
   return (
     <div className="dpage-container">

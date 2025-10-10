@@ -41,7 +41,7 @@ export async function createGame({ fecha, hora, categoria, nombre_cancha, cancha
         partido_id: partido.id,
         jugador_id: jugador.id,
         posicion,
-        estado: 'confirmado'  // 🔥 El creador se confirma automáticamente
+        estado: "confirmado"  // 🔥 El creador se confirma automáticamente
       }]);
     if (inscError) throw inscError;
 
