@@ -11,10 +11,14 @@ export async function createGame({ fecha, hora, categoria, nombre_cancha, cancha
     // Obtener jugador asociado al usuario
     const { data: jugador, error: jugadorError } = await supabase
       .from("jugadores")
-      .select("id")
+      .select("id, categoria_validada")
       .eq("user_id", user.id)
       .single();
     if (jugadorError) throw jugadorError;
+
+    if (!jugador.categoria_validada) {
+      throw new Error("No podés crear un partido hasta que tu categoría sea validada por un canchero.");
+    }
 
     // Crear partido
     const { data: partidos, error: partidoError } = await supabase
