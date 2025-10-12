@@ -1,7 +1,7 @@
-import React from 'react';
-import './HomeCanchero.css';
-import logo from '../../assets/clubpaleta.png';
-import { useNavigate } from 'react-router-dom'; 
+import React from "react";
+import "./HomeCanchero.css";
+import logo from "../../assets/clubpaleta.png";
+import { useNavigate } from "react-router-dom"; 
 const HomeCanchero = () => {
   const navigate = useNavigate();  
   return (
@@ -11,12 +11,13 @@ const HomeCanchero = () => {
       </div>
       <div className="menu-wrapper">
         <div className="menu-container">
-          <button className="menu-btn primary">
+          <button className="menu-btn primary"
+            onClick={() => navigate('/mis-partidos')}>
             MIS PARTIDOS
           </button>
           <button
             className="menu-btn primary"
-            onClick={() => navigate('/determined-games')} 
+            onClick={() => navigate("/determined-games")} 
           >
             PARTIDOS POR DETERMINAR
           </button>
