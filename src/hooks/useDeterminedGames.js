@@ -95,7 +95,7 @@ export function useDeterminedGames() {
 
         // 6️⃣ Mapear partidos con todos los datos
         const partidosConDatos = (partidosData || []).map((p) => {
-          const [year, month, day] = (p.fecha || "").split("-");
+          const [month, day] = (p.fecha || "").split("-");
           return {
             id: p.id,
             fecha: p.fecha ? `${day}/${month}` : "",

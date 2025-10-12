@@ -164,27 +164,27 @@ export function useInscripciones() {
 				// Definir todas las posiciones posibles según la cantidad
 				const todasLasPosiciones =
 					cantidadMax === 5
-						? ["Saguero 1", "Delantero 1", "Saguero 2", "Delantero 2", "Medio"]
-						: ["Saguero 1", "Delantero 1", "Saguero 2", "Delantero 2"];
+					  ? ["Saguero 1", "Delantero 1", "Saguero 2", "Delantero 2", "Medio"]
+					  : ["Saguero 1", "Delantero 1", "Saguero 2", "Delantero 2"];
 
-				return todasLasPosiciones.filter(
-					(pos) => !posicionesOcupadas.includes(pos)
-				);
-			} catch (error) {
-				console.error("Error obteniendo posiciones disponibles:", error);
-				return [];
-			}
-		},
-		[]
-	);
+        return todasLasPosiciones.filter(
+          (pos) => !posicionesOcupadas.includes(pos)
+        );
+      } catch (error) {
+        console.error("Error obteniendo posiciones disponibles:", error);
+        return [];
+      }
+    },
+    []
+  );
 
-	return {
-		enviarSolicitud,
-		verificarSolicitudPendiente,
-		verificarJugadorConfirmado,
-		obtenerPosicionesDisponibles,
-		loading,
-		error,
-		success,
-	};
+  return {
+    enviarSolicitud,
+    verificarSolicitudPendiente,
+    verificarJugadorConfirmado,
+    obtenerPosicionesDisponibles,
+    loading,
+    error,
+    success,
+  };
 }

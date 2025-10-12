@@ -1,8 +1,8 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "../components/Login/Login";
-import HomeUsuario from '../components/HomeUsuario/HomeUsuario';
-import HomeCanchero from '../components/HomeCanchero/HomeCanchero';
+import HomeUsuario from "../components/HomeUsuario/HomeUsuario";
+import HomeCanchero from "../components/HomeCanchero/HomeCanchero";
 import RegistroPage from "./RegistroPage";
 import DeterminedGames from '../components/DeterminedGames/DeterminedGames';
 import MisPartidos from '../components/MisPartidos/MisPartidos';

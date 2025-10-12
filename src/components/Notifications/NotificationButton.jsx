@@ -45,7 +45,7 @@ export default function NotificationButton({ jugadorId }) {
     };
   }, [jugadorId]);
 
-// Función para eliminar notificación
+  // Función para eliminar notificación
   const deleteNotification = async (notificationId) => {
     try {
       const { error } = await supabase
