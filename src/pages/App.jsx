@@ -4,7 +4,8 @@ import Login from "../components/Login/Login";
 import HomeUsuario from "../components/HomeUsuario/HomeUsuario";
 import HomeCanchero from "../components/HomeCanchero/HomeCanchero";
 import RegistroPage from "./RegistroPage";
-import DeterminedGames from "../components/DeterminedGames/DeterminedGames";
+import DeterminedGames from '../components/DeterminedGames/DeterminedGames';
+import MisPartidos from '../components/MisPartidos/MisPartidos';
 
 function App() {
   return (
@@ -21,8 +22,9 @@ function App() {
 
         {/* Home de Canchero */}
         <Route path="/home-canchero" element={<HomeCanchero />} />
-
-        <Route path="/determined-games" element={<DeterminedGames />} />
+         
+         <Route path="/mis-partidos" element={<MisPartidos />} />
+         <Route path="/determined-games" element={<DeterminedGames />} />
          
       </Routes>
     </Router>

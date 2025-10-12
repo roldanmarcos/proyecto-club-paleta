@@ -139,9 +139,9 @@ const CreateGame = ({ onClose, onCreated }) => {
 
     } catch (error) {
       // Si llega a fallar por UNIQUE (posición ya ocupada), avisamos prolijo:
-      const msg = (error?.message || "").toLowerCase().includes("duplicate key")
-        ? "La posición elegida ya fue tomada. Elegí otra posición."
-        : "Ocurrió un error al crear el partido. Intente nuevamente.";
+      const msg = (error?.message || '').toLowerCase().includes('duplicate key')
+        ? 'La posición elegida ya fue tomada. Elegí otra posición.'
+        :  error?.message || 'Ocurrió un error al crear el partido. Intente nuevamente.';
       setSubmitMessage(msg);
       setSubmitSuccess(false);
     } finally {

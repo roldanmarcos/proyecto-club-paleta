@@ -11,7 +11,8 @@ const HomeCanchero = () => {
       </div>
       <div className="menu-wrapper">
         <div className="menu-container">
-          <button className="menu-btn primary">
+          <button className="menu-btn primary"
+            onClick={() => navigate('/mis-partidos')}>
             MIS PARTIDOS
           </button>
           <button
