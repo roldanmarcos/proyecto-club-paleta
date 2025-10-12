@@ -23,11 +23,15 @@ export function useInscripciones() {
 
 			const { data: jugador, error: jugadorError } = await supabase
 				.from("jugadores")
-				.select("id")
+				.select("id, categoria_validada")
 				.eq("user_id", user.id)
 				.single();
 
 			if (jugadorError) throw jugadorError;
+
+			if (!jugador.categoria_validada) {
+				throw new Error("No podés unirte a un partido hasta que tu categoría sea validada por un canchero.");
+			}
 
 			// Crear la inscripción
 			const { error: insertError } = await supabase
@@ -61,10 +65,7 @@ export function useInscripciones() {
 			return { success: true };
 		} catch (error) {
 			const errorMessage =
-				error.message.includes("Ya tienes una solicitud") ||
-				error.message.includes("Esta posición ya fue solicitada")
-					? error.message
-					: "Ocurrió un error al unirte al partido. Intenta de nuevo más tarde.";
+    			error.message || "Ocurrió un error al unirte al partido. Intenta de nuevo más tarde.";
 
 			setError(errorMessage);
 			return { success: false, error: errorMessage };
