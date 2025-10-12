@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --bg-pagina: #fffdf2;
+    --bg-tarjeta: #fff9d0;
+    --verde-principal: #59944d;
+    --verde-acento: #87bf7b;
+    --texto-oscuro: #000000;
+    --sombra-suave: rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background-color: var(--bg-pagina);
+    font-family: 'Poppins', sans-serif;
+    color: var(--texto-oscuro);
+    margin: 0;
+}
+
+.mis-partidos-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem 2rem; 
+}
+
+.mis-partidos-container h1 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-weight: 700;
+    color: var(--verde-principal); 
+    font-size: 2.5em;
+}
+
+.lista-partidos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.partido-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+    background-color: var(--bg-tarjeta); 
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--sombra-suave); 
+    border: 1px solid #f0e9c0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.partido-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--sombra-suave);
+}
+
+.partido-info p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+    color: var(--texto-oscuro);
+}
+
+.partido-info p strong {
+    color: var(--verde-principal);
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.btn-ingresar-resultado {
+    padding: 12px 24px;
+    font-size: 1em;
+    font-weight: 600;
+    color: white;
+    background-color: var(--verde-principal);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-ingresar-resultado:hover {
+    background-color: var(--verde-acento); 
+    transform: scale(1.05); 
+}
+
+.loading-container {
+    text-align: center;
+    font-size: 1.2em;
+    padding: 3rem;
+    color: var(--verde-principal);
+}
+
+.main-error {
+    padding: 1.5rem;
+    background-color: #f8d7da; 
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.empty-state-container {
+    background-color: var(--bg-tarjeta);
+    border-radius: 12px;
+    border: 1px solid #f0e9c0;
+    padding: 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    box-shadow: 0 4px 15px var(--sombra-suave);
+}
+
+.empty-state-icon {
+    font-size: 4rem; 
+    color: var(--verde-acento); 
+    margin-bottom: 1rem;
+}
+
+.empty-state-container h2 {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--verde-principal);
+    margin: 0;
+}
+
+.empty-state-container p {
+    color: var(--texto-oscuro);
+    max-width: 400px;
+    margin: 0;
+    margin-bottom: 1.5rem; 
+}
+
+.btn-cta {
+    padding: 12px 28px;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: white;
+    background-color: var(--verde-principal);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-cta:hover {
+    background-color: var(--verde-acento);
+    transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+    .partido-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .btn-ingresar-resultado {
+        width: 100%;
+        text-align: center;
+    }
+}
