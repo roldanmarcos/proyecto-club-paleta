@@ -21,7 +21,10 @@ const HomeCanchero = () => {
           >
             PARTIDOS POR DETERMINAR
           </button>
-          <button className="menu-btn primary">
+          <button 
+            className="menu-btn primary"
+            onClick={() => navigate('/categories-to-validate')}
+          >
             CATEGORIAS POR VALIDAR
           </button>
           <button className="menu-btn primary">

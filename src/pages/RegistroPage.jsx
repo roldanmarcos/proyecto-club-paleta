@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   AlertCircleIcon,
   CheckCircleIcon,
@@ -11,127 +11,149 @@ import { useRegisterCanchero } from "../hooks/useRegisterCanchero";
 import { useRegisterJugador } from "../hooks/useRegisterJugador";
 import "../styles/RegistroPage.css";
 import { useNavigate } from "react-router-dom";
+import { supabase } from '../lib/supabaseClient';
 
 const RegistroPage = () => {
-  const [tipoUsuario, setTipoUsuario] = useState("");
-  const [formData, setFormData] = useState({
-    nombre: "",
-    apellido: "",
-    email: "",
-    contraseña: "",
-    // Campos específicos de jugador
-    esPrincipiante: null,
-    cancha: "",
-    categoria: "",
-    // Campos específicos de canchero
-    nombreCancha: "",
-    zona: "",
-    direccion: "",
-  });
-  const [errores, setErrores] = useState({});
-  const [mensaje, setMensaje] = useState("");
-  const [tipoMensaje, setTipoMensaje] = useState(""); // 'success' o 'error'
-  const navigate = useNavigate();
+	const [tipoUsuario, setTipoUsuario] = useState("");
+	const [formData, setFormData] = useState({
+		nombre: "",
+		apellido: "",
+		email: "",
+		contraseña: "",
+		// Campos específicos de jugador
+		esPrincipiante: null,
+		cancha: "",
+		categoria: "",
+		// Campos específicos de canchero
+		nombreCancha: "",
+		zona: "",
+		direccion: "",
+	});
+	const [errores, setErrores] = useState({});
+	const [mensaje, setMensaje] = useState("");
+	const [tipoMensaje, setTipoMensaje] = useState(""); // 'success' o 'error'
+	const navigate = useNavigate();
+	const [canchasDisponibles, setCanchasDisponibles] = useState([]);
+  	const [loading, setLoading] = useState(true);
 
-  // Hook para registro de canchero
-  const {
-    register: registerCanchero,
-    loading: loadingCanchero,
-    error: errorCanchero,
-    success: successCanchero,
-  } = useRegisterCanchero();
 
-  // Hook para registro de jugador
-  const {
-    register: registerJugador,
-    loading: loadingJugador,
-    error: errorJugador,
-    success: successJugador,
-  } = useRegisterJugador();
+	// Hook para registro de canchero
+	const {
+		register: registerCanchero,
+		loading: loadingCanchero,
+		error: errorCanchero,
+		success: successCanchero,
+	} = useRegisterCanchero();
 
-  // Datos simulados
-  const canchasDisponibles = [
-    "Cancha El Crack",
-    "Futbol 5 Los Amigos",
-    "La Bombonera Chica",
-    "Potrero FC",
-  ];
+	// Hook para registro de jugador
+	const {
+		register: registerJugador,
+		loading: loadingJugador,
+		error: errorJugador,
+		success: successJugador,
+	} = useRegisterJugador();
 
-  const emailsExistentes = [
-    "juan@email.com",
-    "maria@email.com",
-    "admin@cancha.com",
-  ];
+ useEffect(() => {
+    fetchCanchas();
+  }, []);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+  const fetchCanchas = async () => {
+    try {
+      setLoading(true);
 
-    // Limpiar error específico cuando el usuario empiece a escribir
-    if (errores[name]) {
-      setErrores((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
+      const { data, error } = await supabase
+        .from('cancheros')
+        .select('nombre_cancha')
+        .order('nombre_cancha', { ascending: true });
+
+      if (error) throw error;
+      
+      // Extraer solo los nombres de las canchas en un array
+      const nombres = data.map(cancha => cancha.nombre_cancha);
+      setCanchasDisponibles(nombres);
+    } catch (error) {
+      console.error('Error fetching canchas:', error);
+      setCanchasDisponibles([]);
+    } finally {
+      setLoading(false);
     }
-    setMensaje("");
   };
 
-  const handleTipoChange = (tipo) => {
-    setTipoUsuario(tipo);
-    setFormData({
-      nombre: "",
-      apellido: "",
-      email: "",
-      contraseña: "",
-      esPrincipiante: null,
-      cancha: "",
-      categoria: "",
-      nombreCancha: "",
-      zona: "",
-      direccion: "",
-    });
-    setErrores({});
-    setMensaje("");
-  };
+	const emailsExistentes = [
+		"juan@email.com",
+		"maria@email.com",
+		"admin@cancha.com",
+	];
 
-  const handlePrincipianteChange = (esPrincipiante) => {
-    setFormData((prev) => ({
-      ...prev,
-      esPrincipiante,
-      categoria: esPrincipiante ? "Tercera" : "",
-      cancha: esPrincipiante ? "" : prev.cancha,
-    }));
-  };
+	const handleInputChange = (e) => {
+		const { name, value } = e.target;
+		setFormData((prev) => ({
+			...prev,
+			[name]: value,
+		}));
 
-  const validarEmail = (email) => {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
-  };
+		// Limpiar error específico cuando el usuario empiece a escribir
+		if (errores[name]) {
+			setErrores((prev) => ({
+				...prev,
+				[name]: "",
+			}));
+		}
+		setMensaje("");
+	};
 
-  const validarContraseña = (contraseña) => {
-    if (contraseña.length < 8) return false;
-    const tieneLetras = /[a-zA-Z]/.test(contraseña);
-    const tieneNumeros = /\d/.test(contraseña);
-    return tieneLetras && tieneNumeros;
-  };
+	const handleTipoChange = (tipo) => {
+		setTipoUsuario(tipo);
+		setFormData({
+			nombre: "",
+			apellido: "",
+			email: "",
+			contraseña: "",
+			esPrincipiante: null,
+			cancha: "",
+			categoria: "",
+			nombreCancha: "",
+			zona: "",
+			direccion: "",
+		});
+		setErrores({});
+		setMensaje("");
+	};
 
-  const validarFormulario = () => {
-    const nuevosErrores = {};
+	const handlePrincipianteChange = (esPrincipiante) => {
+		setFormData((prev) => ({
+			...prev,
+			esPrincipiante,
+			categoria: esPrincipiante ? "Tercera" : "",
+			cancha: esPrincipiante ? "" : prev.cancha,
+		}));
+	};
 
-    // Validaciones comunes
-    if (!formData.nombre.trim()) nuevosErrores.nombre = "Nombre es obligatorio";
-    if (!formData.apellido.trim())
-      nuevosErrores.apellido = "Apellido es obligatorio";
-    if (!formData.email.trim()) {
-      nuevosErrores.email = "Email es obligatorio";
-    } else if (!validarEmail(formData.email)) {
-      nuevosErrores.email = "Email no tiene formato válido";
-    } else if (emailsExistentes.includes(formData.email)) {
-      nuevosErrores.email =
+	const validarEmail = (email) => {
+		const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		return regex.test(email);
+	};
+
+	const validarContraseña = (contraseña) => {
+		if (contraseña.length < 8) return false;
+		const tieneLetras = /[a-zA-Z]/.test(contraseña);
+		const tieneNumeros = /\d/.test(contraseña);
+		return tieneLetras && tieneNumeros;
+	};
+
+	const validarFormulario = () => {
+		const nuevosErrores = {};
+
+		// Validaciones comunes
+		if (!formData.nombre.trim()) nuevosErrores.nombre = "Nombre es obligatorio";
+		if (!formData.apellido.trim())
+			nuevosErrores.apellido = "Apellido es obligatorio";
+		if (!formData.email.trim()) {
+			nuevosErrores.email = "Email es obligatorio";
+		} else if (!validarEmail(formData.email)) {
+			nuevosErrores.email = "Email no tiene formato válido";
+		} else if (emailsExistentes.includes(formData.email)) {
+			nuevosErrores.email =
 				"El email ingresado ya está en uso. Pruebe con otro o inicie sesión";
     }
 
