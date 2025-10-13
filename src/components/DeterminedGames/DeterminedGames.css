@@ -1,0 +1,427 @@
+
+.dpage-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fffdf2;
+}
+
+ 
+.logoDg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -1rem;
+  margin-bottom: -2rem; 
+}
+
+.logo-dg {
+ width: 200px;  
+height: auto;
+}
+
+.spacer {
+  width: 40px;
+}
+
+.main-contentDG {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 200px); 
+}
+
+
+.partidos-containerDG {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.partidos-wrapperDG {
+  background-color: #def2d6;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  max-width: 650px;
+  width: 100%;
+  position: relative;
+}
+
+.titulo-seccionDG {
+  text-align: center;
+  color: #333;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+}
+
+.partidos-listDG {
+  max-height: 520px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #87bf7b #def2d6;
+  padding-right: 10px;
+}
+
+.partidos-listDG::-webkit-scrollbar {
+  width: 6px;
+}
+
+.partidos-listDG::-webkit-scrollbar-track {
+  background: #def2d6;
+  border-radius: 10px;
+}
+
+.partidos-listDG::-webkit-scrollbar-thumb {
+  background: #87bf7b;
+  border-radius: 10px;
+}
+
+.partidos-listDG::-webkit-scrollbar-thumb:hover {
+  background: #6da963;
+}
+
+.partido-itemDG {
+  background-color: #ffdca8;
+  border-radius: 25px;
+  margin-bottom: 1rem;
+  padding: 18px 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  transition: transform 0.2s ease;
+}
+
+.partido-itemDG:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.partido-itemDG:last-child {
+  margin-bottom: 0;
+}
+
+.partido-infoDG {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex: 1;
+}
+
+.info-nombreDG{
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+}
+
+.info-fecha-horaDG{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 60px;
+}
+
+.fechaDG {
+  color: #555;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.horaDG {
+  color: #555;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.info-categoriaDG {
+  min-width: 90px;
+}
+
+.categoriaDG {
+  color: #555;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.info-jugadoresDG {
+  min-width: 50px;
+}
+
+.jugadoresDG {
+  color: #666;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.partido-accionesDG {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-determinarDG {
+  background-color: #79b87c;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+}
+
+.btn-determinarDG:hover {
+  background-color: #6aa86e;
+  transform: scale(1.03);
+}
+
+.btn-determinarDG:active {
+  transform: scale(0.97);
+}
+
+.btn-rechazar {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.btn-rechazar:hover {
+  background-color: #ee5555;
+  transform: scale(1.1);
+}
+
+.loading,
+.error,
+.no-partidosDG {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  font-size: 16px;
+}
+
+.error {
+  color: #ff6b6b;
+}
+
+.scroll-indicatorDG {
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.modal-overlayDG {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-contentDG {
+  background-color: #fffdf2;
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-closeDG {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #333;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.modal-closeDG:hover {
+  color: #000;
+}
+
+.modal-titleDG {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 1.5rem 0;
+}
+
+.modal-buttons{
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: white;
+}
+
+.modal-btn-aceptar {
+  background-color: #79b87c;
+}
+
+.modal-btn-aceptar:hover {
+  background-color: #6aa86e;
+  transform: scale(1.03);
+}
+
+.modal-btn-aceptar:active {
+  transform: scale(0.97);
+}
+
+.modal-btn-rechazar {
+  background-color: #ff6b6b;
+}
+
+.modal-btn-rechazar:hover {
+  background-color: #ee5555;
+  transform: scale(1.03);
+}
+
+.modal-btn-rechazar:active {
+  transform: scale(0.97);
+}
+
+.modal-motivoDG {
+  margin-bottom: 1.5rem;
+}
+
+.motivo-labelDG {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.motivo-inputDG {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.motivo-inputDG:focus {
+  outline: none;
+  border-color: #79b87c;
+}
+
+.modal-btn-enviarDG {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-btn-enviarDG:hover {
+  background-color: #357abd;
+  transform: scale(1.02);
+}
+
+.modal-btn-enviarDG:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 640px) {
+  .partido-infoDG {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .info-jugadorDG {
+    width: 100%;
+  }
+  
+  .partido-itemDG {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .partido-accionesDG {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .modal-contentDG {
+    padding: 1.5rem;
+  }
+
+  .modal-buttons {
+    flex-direction: column;
+  }
+
+  .modal-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .btn-determinarDG {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+
+  .modal-titleDG {
+    font-size: 20px;
+  }
+}

@@ -2,23 +2,20 @@ import "./Notifications.css";
 import Request from "./Messages/Request/Request";
 import RequestSuccess from "./Messages/RequestSuccess/RequestSuccess";
 import RequestReject from "./Messages/RequestReject/RequestReject";
+import DeterminacionConfirmada from "./Messages/Determinacion/DeterminacionConfirmada";
+import DeterminacionRechazada from "./Messages/Determinacion/DeterminacionRechazada";
 
 export default function NotificationList({ notifications, onDeleteNotification }) {
 
-  // Función para verificar si la notificación se puede eliminar
   const canDeleteNotification = (notification) => {
-    
     if (notification.tipo === "inscripcion_partido") {
       const payload = notification.payload
         ? typeof notification.payload === "string"
           ? JSON.parse(notification.payload)
           : notification.payload
         : {};
-      
       return payload.estado !== "pendiente";
-      
-      }
-    
+    }
     return true;
   };
 
@@ -42,21 +39,21 @@ export default function NotificationList({ notifications, onDeleteNotification }
             : {};
           
           const canDelete = canDeleteNotification(n);
-          
+
           switch (n.tipo) {
-            case "inscripcion_partido":
-              return (
-                <div key={n.id} className="notification-item">
-                  {canDelete && (
-                    <button 
-                      className="delete-notification-btn"
-                      onClick={() => handleDelete(n.id)}
-                      aria-label="Eliminar notificación"
-                    >
+          case "inscripcion_partido":
+            return (
+              <div key={n.id} className="notification-item">
+                {canDelete && (
+                  <button 
+                    className="delete-notification-btn"
+                    onClick={() => handleDelete(n.id)}
+                    aria-label="Eliminar notificación"
+                  >
                       ×
-                    </button>
-                  )}
-                  <div className="notification-content">
+                  </button>
+                )}
+                <div className="notification-content">
                   <Request
                     id={payload.inscripcion_id}
                     name={payload.nombre}
@@ -65,23 +62,23 @@ export default function NotificationList({ notifications, onDeleteNotification }
                     position={payload.posicion}
                     initialStatus={payload.estado}
                   />
-                  </div>
                 </div>
-              );
+              </div>
+            );
 
-            case "respuesta_inscripcion":
-              return (
-                <div key={n.id} className="notification-item">
-                  {canDelete && (
-                    <button 
-                      className="delete-notification-btn"
-                      onClick={() => handleDelete(n.id)}
-                      aria-label="Eliminar notificación"
-                    >
+          case "respuesta_inscripcion":
+            return (
+              <div key={n.id} className="notification-item">
+                {canDelete && (
+                  <button 
+                    className="delete-notification-btn"
+                    onClick={() => handleDelete(n.id)}
+                    aria-label="Eliminar notificación"
+                  >
                       ×
-                    </button>
-                  )}
-                  <div className="notification-content">
+                  </button>
+                )}
+                <div className="notification-content">
                   {payload.estado === "rechazado" ? (
                     <RequestReject
                       name={`${payload.nombre} ${payload.apellido}`}
@@ -94,27 +91,58 @@ export default function NotificationList({ notifications, onDeleteNotification }
                       time={payload.hora}
                     />
                   )}
-                  </div>
                 </div>
-              );
+              </div>
+            );
 
-            default:
-              return (
-                <div key={n.id} className="notification-item">
-                 {canDelete && (
-                    <button 
-                      className="delete-notification-btn"
-                      onClick={() => handleDelete(n.id)}
-                      aria-label="Eliminar notificación"
-                    >
+          case "determinacion_partido": // nuevo tipo de notificación
+            return (
+              <div key={n.id} className="notification-item">
+                {canDelete && (
+                  <button 
+                    className="delete-notification-btn"
+                    onClick={() => handleDelete(n.id)}
+                    aria-label="Eliminar notificación"
+                  >
                       ×
-                    </button>
+                  </button>
+                )}
+                <div className="notification-content">
+                  {payload.determinacion === "rechazado" ? (
+                    <DeterminacionRechazada
+                      cancha={payload.cancha}
+                      dia={payload.fecha}
+                      hora={payload.hora}
+                      motivo={payload.motivo} // si querés mostrar motivo
+                    />
+                  ) : (
+                    <DeterminacionConfirmada
+                      cancha={payload.cancha}
+                      dia={payload.fecha}
+                      hora={payload.hora}
+                    />
                   )}
-                  <div className="notification-content">
-                    <div>Notificación de tipo: {n.tipo}</div>
-                  </div>
                 </div>
-              );
+              </div>
+            );
+
+          default:
+            return (
+              <div key={n.id} className="notification-item">
+                {canDelete && (
+                  <button 
+                    className="delete-notification-btn"
+                    onClick={() => handleDelete(n.id)}
+                    aria-label="Eliminar notificación"
+                  >
+                      ×
+                  </button>
+                )}
+                <div className="notification-content">
+                    Notificación de tipo: {n.tipo}
+                </div>
+              </div>
+            );
           }
         })
       )}

@@ -1,0 +1,97 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background-color: #fef9e6;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: bold; 
+}
+.scores-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 25px;
+  background-color: #fef9e6;
+}
+.team-score {
+  display: flex;
+  flex-direction: column;
+}
+.team-score label {
+  font-size: 0.9em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #555;
+}
+.score-input {
+  width: 80px;
+  height: 80px;
+  font-size: 3em;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: transparent;
+}
+
+.score-input::-webkit-outer-spin-button,
+.score-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.separator {
+  width: 4px;
+  height: 110px;
+  background-color: #969087;
+  margin-top: 10px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+}
+.btn-guardar, .btn-cancelar {
+  padding: 12px 35px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-guardar {
+  background-color: #79b87c; 
+  color: white;
+}
+
+.btn-guardar:hover {
+  background-color: #6aa86e;
+  transform: scale(1.03);
+}
+
+.btn-cancelar {
+  background-color: #ff6b6b; 
+  color: white;
+}
+
+.btn-cancelar:hover {
+  background-color: #ee5555;
+  transform: scale(1.03);
+}
