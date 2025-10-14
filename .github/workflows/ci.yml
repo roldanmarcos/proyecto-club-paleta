@@ -7,9 +7,30 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  lint:
+    name: Frontend Linter
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          rm -rf node_modules package-lock.json
+          npm install
+
+      - name: Run linter (allow warnings)
+        run: npm run lint || true
+
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    needs: lint
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
