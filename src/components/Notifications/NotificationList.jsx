@@ -113,7 +113,7 @@ export default function NotificationList({ notifications, onDeleteNotification }
                       cancha={payload.cancha}
                       dia={payload.fecha}
                       hora={payload.hora}
-                      motivo={payload.motivo} // si querés mostrar motivo
+                      motivo={payload.motivo}
                     />
                   ) : (
                     <DeterminacionConfirmada
