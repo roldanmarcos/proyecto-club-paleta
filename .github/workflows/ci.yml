@@ -2,9 +2,9 @@ name: React CI
 
 on:
   push:
-    branches: [fix_builder_y_linter]
+    branches: [fix_build_y_linter]
   pull_request:
-    branches: [fix_builder_y_linter]
+    branches: [main]
 
 jobs:
   lint:
