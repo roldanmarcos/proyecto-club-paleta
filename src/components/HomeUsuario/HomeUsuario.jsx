@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "./HomeUsuario.css";
-import logo from "../../assets/clubpaleta-logoWhite.png";
+import logo from "../../assets/clubpaleta-logowhite.png";
 import logoUsuario from "../../assets/usuario.png";
 import { usePartidos } from "../../hooks/usePartidos";
 import { useInscripciones } from "../../hooks/useInscripciones";
