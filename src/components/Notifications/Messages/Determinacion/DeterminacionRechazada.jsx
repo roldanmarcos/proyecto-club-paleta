@@ -1,9 +1,15 @@
 import "../RequestSuccess/RequestSuccess.css";
 
-const DeterminacionRechazada = ({cancha, dia, hora}) => {
-  return(
+const DeterminacionRechazada = ({ cancha, dia, hora, motivo }) => {
+  const fechaCorta = dia?.split("/").slice(0, 2).join("/");
+
+  return (
     <div className="requestReject-container">
-      <p>Tu partido en <strong>{cancha}</strong> el <strong>{dia}</strong> a las <strong>{hora}</strong> fue rechazda.</p>
+      <p>
+        Tu partido en <strong>{cancha}</strong> el <strong>{fechaCorta}</strong> a las <strong>{hora}</strong> fue rechazado. 
+        <br />
+        Motivo: {motivo}
+      </p>
     </div>
   );
 };

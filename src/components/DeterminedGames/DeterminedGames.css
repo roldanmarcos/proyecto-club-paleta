@@ -425,3 +425,33 @@ height: auto;
     font-size: 20px;
   }
 }
+
+/* --- NUEVOS ESTILOS --- */
+
+/* Estado seleccionado en los botones Aceptar / Rechazar */
+.modal-btn.selected {
+  outline: 3px solid #333;
+  transform: scale(1.05);
+}
+
+/* Diferente color de borde según la acción */
+.modal-btn-aceptar.selected {
+  outline-color: #5ca862;
+}
+
+.modal-btn-rechazar.selected {
+  outline-color: #d9534f;
+}
+
+/* Estado deshabilitado del botón Enviar */
+.modal-btn-enviarDG:disabled {
+  background-color: #b5b5b5;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.7;
+}
+
+.modal-btn-enviarDG:disabled:hover {
+  background-color: #b5b5b5;
+  transform: none;
+}
