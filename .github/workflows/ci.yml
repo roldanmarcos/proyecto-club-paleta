@@ -4,7 +4,7 @@ on:
   push:
     branches: [fix_builder_y_linter]
   pull_request:
-    branches: [main]
+    branches: [fix_builder_y_linter]
 
 jobs:
   lint:
