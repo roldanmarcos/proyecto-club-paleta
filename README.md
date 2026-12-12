@@ -21,13 +21,13 @@ Permite conectar a jugadores con canchas y facilitar la creación de partidos, l
 
 ## Vistas de la aplicación
 
-### Vista de jugador
+### Vista mobile
 
-![Vista de jugador](docs/screenshots/jugador.jpg)
+![Vista mobile](docs/screenshots/jugador.jpg)
 
-### Vista de canchero
+### Vista web
 
-![Vista de canchero](docs/screenshots/canchero.jpg)
+![Vista web](docs/screenshots/canchero.jpg)
 
 ## Tecnologías
 
